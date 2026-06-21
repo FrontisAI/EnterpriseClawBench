@@ -57,15 +57,32 @@ outputs/
 
 ## Construction Quickstart
 
-Start from the cloned repository root. For example:
+Install the public modules once from the cloned repository root:
 
 ```bash
 git clone git@github.com:leo0302git/ecb.git
 cd ecb
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e './[render]'
+python -m playwright install chromium
 ```
 
+After this, the command-line tools work from any directory. Verify the
+construction package:
+
 ```bash
-cd construction
+enterprise-clawbench-construction list-stages
+python -m unittest discover \
+  -s /path/to/ecb/construction/tests \
+  -t /path/to/ecb/construction \
+  -v
+```
+
+If you are already inside `construction/`, the module form also works:
+
+```bash
 python -m unittest discover -s tests -v
 python -m enterprise_clawbench_construction.cli list-stages
 ```
@@ -74,7 +91,7 @@ Offline smoke against the bundled public raw session:
 
 ```bash
 cd /path/to/ecb/construction
-python -m enterprise_clawbench_construction.cli run \
+enterprise-clawbench-construction run \
   --config configs/smoke_raw_examples.yaml \
   --force \
   --to-stage 04_mechanical_join
@@ -86,7 +103,7 @@ OpenAI-compatible API key:
 ```bash
 cd /path/to/ecb/construction
 export DMX_API_KEY='...'
-python -m enterprise_clawbench_construction.cli run \
+enterprise-clawbench-construction run \
   --config configs/public_session_full.yaml \
   --force
 ```
@@ -133,8 +150,7 @@ In our internal environment, the optional `sandbox/` wrapper can produce this
 layout:
 
 ```bash
-PYTHONPATH=/path/to/ecb \
-python -m sandbox.cli run \
+enterprise-clawbench-sandbox run \
   --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
   --agent deepagents \
   --model claude-sonnet-4-6 \
@@ -157,16 +173,27 @@ and use it directly as evaluation input after running the construction step.
 
 ## Evaluation Quickstart
 
+After the root editable install above, verify evaluation from any directory:
+
 ```bash
-cd /path/to/ecb/evaluation
+enterprise-clawbench-eval --help
+python -m unittest discover \
+  -s /path/to/ecb/evaluation/tests \
+  -t /path/to/ecb/evaluation \
+  -v
+```
+
+If you are already inside `evaluation/`, the module form also works:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
 Judge an agent run:
 
 ```bash
-PYTHONPATH=/path/to/ecb/evaluation \
-python -m enterprise_clawbench_evaluation.cli judge-run \
+cd /path/to/ecb/evaluation
+enterprise-clawbench-eval judge-run \
   --tasks ../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
   --run-dir ../example_runs/public_session_deepagents_sonnet \
   --out-dir ../outputs/example_public_session_judge \
@@ -181,6 +208,8 @@ Without `--force`, `judge-run` skips cases that already have
 
 See [docs/evaluation_protocol.md](docs/evaluation_protocol.md) for expected
 run layout and judge routing behavior.
+See [docs/environment_setup.md](docs/environment_setup.md) for Python,
+Playwright, system-tool, API-key, and optional sandbox-SDK setup.
 See [docs/release_reproduction_guide.md](docs/release_reproduction_guide.md)
 for the end-to-end release workflow.
 

@@ -28,21 +28,25 @@ Start from the cloned repository root:
 ```bash
 git clone git@github.com:leo0302git/ecb.git
 cd ecb
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e './[render]'
+python -m playwright install chromium
 ```
 
-Then enter the construction package:
+The installed commands work from any directory. Verify construction:
 
 ```bash
-cd construction
-python -m unittest discover -s tests -v
-python -m enterprise_clawbench_construction.cli list-stages
+enterprise-clawbench-construction list-stages
+python -m unittest discover -s construction/tests -t construction -v
 ```
 
 Run the offline mechanical smoke test:
 
 ```bash
-python -m enterprise_clawbench_construction.cli run \
-  --config configs/smoke_raw_examples.yaml \
+enterprise-clawbench-construction run \
+  --config construction/configs/smoke_raw_examples.yaml \
   --force \
   --to-stage 04_mechanical_join
 ```
@@ -51,8 +55,8 @@ Run the full public-session construction with an OpenAI-compatible API key:
 
 ```bash
 export DMX_API_KEY='<your api key>'
-python -m enterprise_clawbench_construction.cli run \
-  --config configs/public_session_full.yaml \
+enterprise-clawbench-construction run \
+  --config construction/configs/public_session_full.yaml \
   --force
 ```
 
@@ -127,11 +131,11 @@ for each task, but not the raw provider response.
 ## Step 3: Validate The Run Directory
 
 ```bash
-cd evaluation
-python -m unittest discover -s tests -v
-python -m enterprise_clawbench_evaluation.cli validate-run \
-  --tasks ../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
-  --run-dir ../example_runs/public_session_deepagents_sonnet
+enterprise-clawbench-eval --help
+python -m unittest discover -s evaluation/tests -t evaluation -v
+enterprise-clawbench-eval validate-run \
+  --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
+  --run-dir example_runs/public_session_deepagents_sonnet
 ```
 
 `issue_count` should be zero before judging.
@@ -140,10 +144,10 @@ python -m enterprise_clawbench_evaluation.cli validate-run \
 
 ```bash
 export DMX_API_KEY='<your api key>'
-python -m enterprise_clawbench_evaluation.cli judge-run \
-  --tasks ../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
-  --run-dir ../example_runs/public_session_deepagents_sonnet \
-  --out-dir ../outputs/example_public_session_judge \
+enterprise-clawbench-eval judge-run \
+  --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
+  --run-dir example_runs/public_session_deepagents_sonnet \
+  --out-dir outputs/example_public_session_judge \
   --base-url https://www.dmxapi.cn/v1 \
   --text-judge-model claude-sonnet-4-6 \
   --visual-judge-model claude-sonnet-4-6
