@@ -23,7 +23,14 @@ execution, and evaluation.
 
 ## Step 1: Run Construction
 
-From the repository root:
+Start from the cloned repository root:
+
+```bash
+git clone git@github.com:leo0302git/ecb.git
+cd ecb
+```
+
+Then enter the construction package:
 
 ```bash
 cd construction

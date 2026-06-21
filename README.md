@@ -57,6 +57,13 @@ outputs/
 
 ## Construction Quickstart
 
+Start from the cloned repository root. For example:
+
+```bash
+git clone git@github.com:leo0302git/ecb.git
+cd ecb
+```
+
 ```bash
 cd construction
 python -m unittest discover -s tests -v
@@ -66,7 +73,7 @@ python -m enterprise_clawbench_construction.cli list-stages
 Offline smoke against the bundled public raw session:
 
 ```bash
-cd construction
+cd /path/to/ecb/construction
 python -m enterprise_clawbench_construction.cli run \
   --config configs/smoke_raw_examples.yaml \
   --force \
@@ -77,7 +84,7 @@ Full construction from the bundled public raw session requires an
 OpenAI-compatible API key:
 
 ```bash
-cd construction
+cd /path/to/ecb/construction
 export DMX_API_KEY='...'
 python -m enterprise_clawbench_construction.cli run \
   --config configs/public_session_full.yaml \
@@ -126,7 +133,7 @@ In our internal environment, the optional `sandbox/` wrapper can produce this
 layout:
 
 ```bash
-PYTHONPATH=/path/to/EnterpriseClawBench \
+PYTHONPATH=/path/to/ecb \
 python -m sandbox.cli run \
   --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
   --agent deepagents \
@@ -151,18 +158,18 @@ and use it directly as evaluation input after running the construction step.
 ## Evaluation Quickstart
 
 ```bash
-cd evaluation
+cd /path/to/ecb/evaluation
 python -m unittest discover -s tests -v
 ```
 
 Judge an agent run:
 
 ```bash
-PYTHONPATH=/path/to/EnterpriseClawBench/evaluation \
+PYTHONPATH=/path/to/ecb/evaluation \
 python -m enterprise_clawbench_evaluation.cli judge-run \
-  --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
-  --run-dir example_runs/public_session_deepagents_sonnet \
-  --out-dir outputs/example_public_session_judge \
+  --tasks ../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
+  --run-dir ../example_runs/public_session_deepagents_sonnet \
+  --out-dir ../outputs/example_public_session_judge \
   --base-url https://www.dmxapi.cn/v1 \
   --text-judge-model claude-sonnet-4-6 \
   --visual-judge-model claude-sonnet-4-6
