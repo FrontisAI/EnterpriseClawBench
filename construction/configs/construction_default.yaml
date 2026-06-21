@@ -1,0 +1,58 @@
+# Formal automated construction config.
+# This pipeline intentionally does not target a fixed 852/120 size. The final
+# pack contains all tasks that pass the configured automated stages.
+
+run:
+  run_dir: ../construction_runs/default_full
+
+input:
+  # Formal construction starts from raw session directories.
+  raw_session_dir: ../raw_session_example
+  session_ids:
+
+turn_extraction:
+  max_sessions:
+
+segmentation:
+  use_llm: true
+  model: claude-haiku-4-5-20251001
+  user_kind: all
+
+mechanical:
+  min_user_chars: 10
+  progress_every: 500
+  network_workers: 32
+  network_attempts: 3
+  network_timeout: 8.0
+
+llm:
+  enabled: true
+  api_key_env: DMX_API_KEY
+  base_url: https://www.dmxapi.cn/v1
+  self_contain_model: claude-sonnet-4-6
+  big_class_model: claude-sonnet-4-6
+  segmentation_model: claude-haiku-4-5-20251001
+  workers: 8
+  max_attempts: 4
+  timeout: 120
+  limit:
+
+rules_rubrics:
+  model: claude-sonnet-4-6
+  workers: 8
+  timeout: 90
+  max_attempts: 4
+
+semantic_rubric:
+  model: claude-sonnet-4-6
+  workers: 8
+  timeout: 120
+  max_attempts: 4
+  allow_failures: false
+  dry_run: false
+
+selection:
+  max_tasks:
+
+pack:
+  name: enterprise_clawbench_auto

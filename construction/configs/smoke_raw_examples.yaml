@@ -1,0 +1,39 @@
+# Offline smoke config backed by real raw-session snapshots under this repo.
+# It validates that the construction pipeline can start from realistic session
+# directories. Run it only through stage 04 unless LLM credentials are set.
+
+run:
+  run_dir: /tmp/enterprise_clawbench_construction_raw_example_smoke
+
+input:
+  raw_session_dir: ../raw_session_example
+  session_ids:
+    - "000000000000000000"
+
+turn_extraction:
+  max_sessions: 1
+
+segmentation:
+  use_llm: false
+  user_kind: all
+
+mechanical:
+  min_user_chars: 10
+  progress_every: 0
+  network_workers: 64
+  network_attempts: 1
+  network_timeout: 0.5
+
+llm:
+  enabled: false
+
+rules_rubrics:
+  workers: 1
+
+selection:
+  # Keep enough candidates to include fixture-backed tasks from the real
+  # session history.
+  max_tasks: 50
+
+pack:
+  name: smoke_raw_examples_pack

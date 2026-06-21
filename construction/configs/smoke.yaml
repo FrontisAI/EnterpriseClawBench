@@ -1,0 +1,34 @@
+# Offline smoke config. It validates raw-session extraction and mechanical
+# checks only. Full benchmark construction starts at stage 05 and requires LLM.
+
+run:
+  run_dir: /tmp/enterprise_clawbench_construction_smoke
+
+input:
+  raw_session_dir: /tmp/enterprise_clawbench_construction_smoke/raw_sessions
+
+turn_extraction:
+  max_sessions: 1
+
+segmentation:
+  use_llm: false
+  user_kind: all
+
+mechanical:
+  min_user_chars: 3
+  progress_every: 0
+  network_workers: 2
+  network_attempts: 1
+  network_timeout: 2.0
+
+llm:
+  enabled: false
+
+rules_rubrics:
+  workers: 1
+
+selection:
+  max_tasks:
+
+pack:
+  name: smoke_pack

@@ -1,0 +1,49 @@
+# Real construction run from three raw session snapshots to a benchmark task pack.
+# API keys are supplied through the environment; this file must not contain secrets.
+
+run:
+  run_dir: ../construction_runs/three_session_real_from_session
+
+input:
+  raw_session_dir: ../raw_session_example
+
+turn_extraction:
+  max_sessions: 3
+
+segmentation:
+  use_llm: false
+  user_kind: all
+
+mechanical:
+  min_user_chars: 3
+  progress_every: 20
+  network_workers: 32
+  network_attempts: 1
+  network_timeout: 1.0
+
+llm:
+  enabled: true
+  api_key_env: DMX_API_KEY
+  # DMX OpenAI-compatible chat endpoint uses /v1.
+  base_url: https://www.dmxapi.cn/v1
+  self_contain_model: claude-sonnet-4-6
+  prompt_rewrite_model: claude-sonnet-4-6
+  big_class_model: claude-sonnet-4-6
+  segmentation_model: claude-haiku-4-5-20251001
+  workers: 8
+  max_attempts: 2
+  timeout: 90
+  limit:
+
+rules_rubrics:
+  model: claude-sonnet-4-6
+  workers: 8
+  timeout: 90
+  max_attempts: 4
+  allow_failures: true
+
+selection:
+  max_tasks:
+
+pack:
+  name: three_session_real_pack

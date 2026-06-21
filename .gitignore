@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and secrets
+.env
+.venv/
+venv/
+env/
+*.key
+*.pem
+
+# Generated construction/evaluation outputs
+construction_runs/
+evaluation_runs/
+outputs/
+
+# Large or private raw-session snapshots. Keep only the public example session.
+raw_session_example/*/
+!raw_session_example/000000000000000000/
+!raw_session_example/000000000000000000/**
+raw_session_example/messages.json
+
+# Logs and local artifacts
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
