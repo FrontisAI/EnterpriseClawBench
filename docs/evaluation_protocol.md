@@ -2,6 +2,10 @@
 
 This document describes how to evaluate artifacts produced by an external agent or sandbox.
 
+The protocol is intentionally independent of the repository's optional
+`sandbox/` wrapper. Any agent runner can be used as long as it writes the run
+directory described below.
+
 ## Inputs
 
 The construction pipeline exports a task file:
@@ -31,6 +35,11 @@ runs/<run_name>/<task_id>/
 ```
 
 `response.txt` and `artifacts/` are required. `history.jsonl` and `metadata.json` are audit-only.
+
+For reliable auditing, also write `task.json` and `prompt.txt` when possible.
+`task.json` should be the exact task row from `eval_tasks.jsonl`; `prompt.txt`
+should be the exact prompt sent to the agent, including any fixture-path
+instructions you added at runtime.
 
 ## Judge Routing
 
@@ -114,7 +123,7 @@ python -m enterprise_clawbench_evaluation.cli judge-run \
   --tasks /path/to/eval_tasks.jsonl \
   --run-dir /path/to/runs/demo_run \
   --out-dir /path/to/outputs/judge_demo \
-  --base-url https://www.dmxapi.cn/ \
+  --base-url https://www.dmxapi.cn/v1 \
   --text-judge-model claude-sonnet-4-6 \
   --visual-judge-model claude-sonnet-4-6
 ```

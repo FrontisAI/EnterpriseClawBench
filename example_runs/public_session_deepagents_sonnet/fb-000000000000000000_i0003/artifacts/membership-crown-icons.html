@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>会员等级图标 · 皇冠系列</title>
+  <style>
+    /* ── Global ── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0%, #1a0a3a 0%, #0d0820 60%, #060410 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+    h1 {
+      color: #fff;
+      font-size: 22px;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(200,160,255,0.6);
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 60px;
+    }
+
+    /* ── Card Row ── */
+    .cards {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .card:hover .crown-wrap { transform: translateY(-12px) scale(1.08); }
+    .card:hover .glow-ring { opacity: 1; transform: scale(1.15); }
+
+    /* ── Glow platform ── */
+    .platform {
+      position: relative;
+      width: 180px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glow-ring {
+      position: absolute;
+      width: 130px; height: 40px;
+      border-radius: 50%;
+      bottom: 10px;
+      opacity: 0.7;
+      transition: opacity .4s, transform .4s;
+      filter: blur(12px);
+    }
+    .crown-wrap {
+      position: relative;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    /* ── Labels ── */
+    .badge {
+      margin-top: 14px;
+      padding: 5px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,.4);
+    }
+    .level-name {
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* ═══════════════════════════════════════════
+       LEVEL 1  基础  —  铜/棕色调  简洁皇冠
+    ═══════════════════════════════════════════ */
+    .basic .glow-ring   { background: radial-gradient(ellipse, #c8834a 0%, transparent 70%); }
+    .basic .badge       { background: linear-gradient(135deg,#b5622a,#e0915a); box-shadow: 0 4px 16px rgba(180,100,40,.5); }
+
+    /* ═══════════════════════════════════════════
+       LEVEL 2  标准  —  银/蓝紫色调  中等皇冠
+    ═══════════════════════════════════════════ */
+    .standard .glow-ring { background: radial-gradient(ellipse, #8ac8ff 0%, transparent 70%); }
+    .standard .badge     { background: linear-gradient(135deg,#5578c8,#9ac8ff); box-shadow: 0 4px 16px rgba(80,120,220,.5); }
+
+    /* ═══════════════════════════════════════════
+       LEVEL 3  旗舰  —  金/橙黄色调  华丽皇冠
+    ═══════════════════════════════════════════ */
+    .flagship .glow-ring { background: radial-gradient(ellipse, #ffe066 0%, transparent 70%); }
+    .flagship .badge     { background: linear-gradient(135deg,#c8820a,#ffe066); box-shadow: 0 4px 24px rgba(220,160,20,.6); }
+
+    /* ── floating gems (flagship only) ── */
+    @keyframes floatGem {
+      0%,100% { transform: translateY(0) rotate(0deg); opacity:.9; }
+      50%      { transform: translateY(-8px) rotate(15deg); opacity:1; }
+    }
+    .gem {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatGem 2.4s ease-in-out infinite;
+    }
+    /* standard sparkle */
+    @keyframes sparkle {
+      0%,100% { opacity:.3; transform: scale(.8); }
+      50%      { opacity:1; transform: scale(1.2); }
+    }
+    .spark {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      animation: sparkle 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+<h1>会 员 等 级</h1>
+<p class="subtitle">MEMBERSHIP · CROWN · SERIES</p>
+
+<div class="cards">
+
+  <!-- ══════════════ 基础 BASIC ══════════════ -->
+  <div class="card basic">
+    <div class="platform">
+      <div class="glow-ring"></div>
+      <div class="crown-wrap">
+        <svg width="120" height="115" viewBox="0 0 120 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- body gradient -->
+            <linearGradient id="b-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#f0a96a"/>
+              <stop offset="50%"  stop-color="#d07030"/>
+              <stop offset="100%" stop-color="#a04c18"/>
+            </linearGradient>
+            <!-- inner shine -->
+            <linearGradient id="b-shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#ffd9a0" stop-opacity=".8"/>
+              <stop offset="100%" stop-color="#f0a96a"  stop-opacity="0"/>
+            </linearGradient>
+            <!-- rim -->
+            <linearGradient id="b-rim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#ffe0b0"/>
+              <stop offset="100%" stop-color="#c06020"/>
+            </linearGradient>
+            <!-- drop shadow filter -->
+            <filter id="b-shadow" x="-20%" y="-10%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#7a3210" flood-opacity=".45"/>
+            </filter>
+            <!-- bevel highlight -->
+            <filter id="b-bevel" x="-5%" y="-5%" width="110%" height="120%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+              <feOffset dx="0" dy="-2" result="shifted"/>
+              <feComposite in="SourceGraphic" in2="shifted" operator="over"/>
+            </filter>
+          </defs>
+
+          <!-- ── base rim (3-D bottom) ── -->
+          <ellipse cx="60" cy="96" rx="46" ry="11"
+                   fill="url(#b-rim)" filter="url(#b-shadow)"/>
+          <!-- rim darker bottom edge -->
+          <ellipse cx="60" cy="98" rx="44" ry="7" fill="#7a3210" opacity=".5"/>
+
+          <!-- ── crown body ── -->
+          <!-- main shape: five-point Q crown, rounded & chubby -->
+          <path d="
+            M14,88
+            Q12,70 22,60
+            L10,25 Q9,18 16,20 L34,48
+            L50,16 Q55,8  60,8
+            Q65,8  70,16
+            L86,48 L104,20 Q111,18 110,25
+            L98,60 Q108,70 106,88
+            Z
+          " fill="url(#b-body)" filter="url(#b-shadow)"/>
+
+          <!-- inner shine overlay -->
+          <path d="
+            M20,85
+            Q18,68 27,59
+            L16,28 L33,50
+            L50,19 Q55,12 60,12
+            Q65,12 70,19
+            L87,50 L104,28
+            L93,59 Q102,68 100,85
+            Z
+          " fill="url(#b-shine)" opacity=".45"/>
+
+          <!-- ── rim band at base ── -->
+          <rect x="14" y="82" width="92" height="14" rx="7"
+                fill="url(#b-rim)" filter="url(#b-shadow)"/>
+          <rect x="16" y="83" width="88" height="6"  rx="4"
+                fill="#ffeacc" opacity=".55"/>
+
+          <!-- ── single center gem (ruby) ── -->
+          <ellipse cx="60" cy="66" rx="10" ry="10" fill="#ff4466" opacity=".15"/>
+          <circle  cx="60" cy="66" r="9"
+                   fill="radial-gradient(circle at 40% 35%, #ff8899, #cc1133)"
+                   stroke="#fff" stroke-width="1.5"/>
+          <!-- gem highlight -->
+          <ellipse cx="57" cy="63" rx="3" ry="2" fill="#fff" opacity=".7"/>
+
+          <!-- use plain SVG fill since no CSS grad in circle attr -->
+          <defs>
+            <radialGradient id="b-gem" cx="40%" cy="35%" r="60%">
+              <stop offset="0%"   stop-color="#ff8899"/>
+              <stop offset="100%" stop-color="#cc1133"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="66" r="9" fill="url(#b-gem)" stroke="#fff5f7" stroke-width="1.5"/>
+          <ellipse cx="57" cy="63" rx="3" ry="2" fill="#fff" opacity=".75"/>
+
+          <!-- ── three small tip balls ── -->
+          <circle cx="60" cy="11"  r="6" fill="#e87030"/>
+          <circle cx="60" cy="11"  r="6" fill="url(#b-gem)" opacity=".6"/>
+          <circle cx="60" cy="9.5" r="2.5" fill="#fff" opacity=".5"/>
+
+          <circle cx="26" cy="38"  r="5" fill="#d06028"/>
+          <circle cx="26" cy="36.5" r="2" fill="#fff" opacity=".4"/>
+
+          <circle cx="94" cy="38"  r="5" fill="#d06028"/>
+          <circle cx="94" cy="36.5" r="2" fill="#fff" opacity=".4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="badge">基 础</div>
+    <div class="level-name">BASIC · LV.1</div>
+  </div>
+
+  <!-- ══════════════ 标准 STANDARD ══════════════ -->
+  <div class="card standard">
+    <div class="platform">
+      <div class="glow-ring"></div>
+      <div class="crown-wrap" style="position:relative">
+
+        <!-- sparkle dots -->
+        <div class="spark" style="top:2px;left:10px;background:#b0d8ff;animation-delay:0s;"></div>
+        <div class="spark" style="top:8px;right:8px;background:#d8f0ff;animation-delay:.6s;"></div>
+        <div class="spark" style="bottom:30px;left:4px;background:#a0c8ff;animation-delay:1.1s;"></div>
+
+        <svg width="130" height="122" viewBox="0 0 130 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="s-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#d0e8ff"/>
+              <stop offset="45%"  stop-color="#6899e8"/>
+              <stop offset="100%" stop-color="#2a44a0"/>
+            </linearGradient>
+            <linearGradient id="s-shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#ffffff" stop-opacity=".8"/>
+              <stop offset="100%" stop-color="#6899e8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="s-rim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#c8e4ff"/>
+              <stop offset="100%" stop-color="#3455b8"/>
+            </linearGradient>
+            <radialGradient id="s-gem-b" cx="40%" cy="35%" r="60%">
+              <stop offset="0%"   stop-color="#a0d8ff"/>
+              <stop offset="100%" stop-color="#1a60cc"/>
+            </radialGradient>
+            <radialGradient id="s-gem-s" cx="40%" cy="35%" r="60%">
+              <stop offset="0%"   stop-color="#e0f4ff"/>
+              <stop offset="100%" stop-color="#4488dd"/>
+            </radialGradient>
+            <filter id="s-shadow" x="-20%" y="-10%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1a2878" flood-opacity=".5"/>
+            </filter>
+          </defs>
+
+          <!-- base rim -->
+          <ellipse cx="65" cy="102" rx="50" ry="12"
+                   fill="url(#s-rim)" filter="url(#s-shadow)"/>
+          <ellipse cx="65" cy="104" rx="48" ry="8" fill="#1a2878" opacity=".5"/>
+
+          <!-- crown body — taller, more points -->
+          <path d="
+            M15,94
+            Q13,74 24,63
+            L10,24 Q8,16 16,18 L38,50
+            L52,14 Q58,4 65,4
+            Q72,4 78,14
+            L92,50 L114,18 Q122,16 120,24
+            L106,63 Q117,74 115,94
+            Z
+          " fill="url(#s-body)" filter="url(#s-shadow)"/>
+
+          <!-- shine overlay -->
+          <path d="
+            M22,90
+            Q20,72 30,62
+            L18,26 L39,52
+            L53,17 Q59,8 65,8
+            Q71,8 77,17
+            L91,52 L112,26
+            L100,62 Q110,72 108,90
+            Z
+          " fill="url(#s-shine)" opacity=".4"/>
+
+          <!-- rim band -->
+          <rect x="15" y="87" width="100" height="15" rx="7.5"
+                fill="url(#s-rim)" filter="url(#s-shadow)"/>
+          <rect x="17" y="88" width="96" height="7" rx="4"
+                fill="#ddf0ff" opacity=".5"/>
+
+          <!-- side small gems on rim -->
+          <circle cx="32"  cy="94" r="5" fill="url(#s-gem-s)" stroke="#c8e8ff" stroke-width="1"/>
+          <ellipse cx="30.5" cy="92.5" rx="1.8" ry="1.2" fill="#fff" opacity=".7"/>
+
+          <circle cx="98"  cy="94" r="5" fill="url(#s-gem-s)" stroke="#c8e8ff" stroke-width="1"/>
+          <ellipse cx="96.5" cy="92.5" rx="1.8" ry="1.2" fill="#fff" opacity=".7"/>
+
+          <!-- center big gem (sapphire diamond shape) -->
+          <polygon points="65,52 75,66 65,80 55,66"
+                   fill="url(#s-gem-b)" stroke="#c8e8ff" stroke-width="1.5"/>
+          <polygon points="65,55 73,66 65,72 57,66"
+                   fill="#a0d4ff" opacity=".4"/>
+          <ellipse cx="62" cy="59" rx="3" ry="2" fill="#fff" opacity=".7"/>
+
+          <!-- star ornament on center top of crown -->
+          <polygon points="65,28 67.5,35 74,35 69,39 71,46 65,42 59,46 61,39 56,35 62.5,35"
+                   fill="#a8d0ff" stroke="#ddf0ff" stroke-width=".8" opacity=".85"/>
+
+          <!-- tip balls -->
+          <circle cx="65" cy="7"   r="7" fill="#4488dd"/>
+          <circle cx="65" cy="7"   r="7" fill="url(#s-gem-s)" opacity=".8"/>
+          <circle cx="65" cy="5"   r="3" fill="#fff" opacity=".55"/>
+
+          <circle cx="27" cy="39"  r="6" fill="#3366cc"/>
+          <circle cx="27" cy="37"  r="2.5" fill="#fff" opacity=".5"/>
+
+          <circle cx="103" cy="39" r="6" fill="#3366cc"/>
+          <circle cx="103" cy="37" r="2.5" fill="#fff" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="badge">标 准</div>
+    <div class="level-name">STANDARD · LV.2</div>
+  </div>
+
+  <!-- ══════════════ 旗舰 FLAGSHIP ══════════════ -->
+  <div class="card flagship">
+    <div class="platform">
+      <div class="glow-ring"></div>
+      <div class="crown-wrap" style="position:relative">
+
+        <!-- floating gems -->
+        <div class="gem" style="width:10px;height:10px;top:4px;left:6px;background:radial-gradient(circle at 40% 35%,#fffba0,#ffcc00);animation-delay:0s;box-shadow:0 0 8px #ffcc00;"></div>
+        <div class="gem" style="width:8px;height:8px;top:10px;right:4px;background:radial-gradient(circle at 40% 35%,#fff,#ff88cc);animation-delay:.8s;box-shadow:0 0 6px #ff88cc;"></div>
+        <div class="gem" style="width:7px;height:7px;bottom:28px;left:2px;background:radial-gradient(circle at 40% 35%,#c0f8ff,#00ccff);animation-delay:1.5s;box-shadow:0 0 6px #00ccff;"></div>
+        <div class="gem" style="width:6px;height:6px;bottom:35px;right:0px;background:radial-gradient(circle at 40% 35%,#ffeeaa,#ff9900);animation-delay:.4s;box-shadow:0 0 5px #ff9900;"></div>
+
+        <svg width="148" height="138" viewBox="0 0 148 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="f-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#fff5c0"/>
+              <stop offset="35%"  stop-color="#ffd040"/>
+              <stop offset="70%"  stop-color="#e08000"/>
+              <stop offset="100%" stop-color="#a04c00"/>
+            </linearGradient>
+            <linearGradient id="f-shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#ffffff" stop-opacity=".85"/>
+              <stop offset="60%"  stop-color="#ffe080" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#ffd040" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="f-rim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#fff5c0"/>
+              <stop offset="50%"  stop-color="#ffc820"/>
+              <stop offset="100%" stop-color="#a06010"/>
+            </linearGradient>
+            <radialGradient id="f-gem-r" cx="38%" cy="32%" r="62%">
+              <stop offset="0%"   stop-color="#ffeecc"/>
+              <stop offset="100%" stop-color="#e08000"/>
+            </radialGradient>
+            <radialGradient id="f-ruby" cx="38%" cy="32%" r="62%">
+              <stop offset="0%"   stop-color="#ffaacc"/>
+              <stop offset="100%" stop-color="#cc0044"/>
+            </radialGradient>
+            <radialGradient id="f-sapph" cx="38%" cy="32%" r="62%">
+              <stop offset="0%"   stop-color="#aaddff"/>
+              <stop offset="100%" stop-color="#0044cc"/>
+            </radialGradient>
+            <radialGradient id="f-emer" cx="38%" cy="32%" r="62%">
+              <stop offset="0%"   stop-color="#aaffcc"/>
+              <stop offset="100%" stop-color="#008844"/>
+            </radialGradient>
+            <filter id="f-shadow" x="-20%" y="-10%" width="145%" height="155%">
+              <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#7a4000" flood-opacity=".55"/>
+            </filter>
+            <filter id="f-glow" x="-30%" y="-30%" width="160%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- base glow disc -->
+          <ellipse cx="74" cy="118" rx="56" ry="14"
+                   fill="#ffcc00" opacity=".18" filter="url(#f-glow)"/>
+
+          <!-- base rim -->
+          <ellipse cx="74" cy="115" rx="56" ry="13"
+                   fill="url(#f-rim)" filter="url(#f-shadow)"/>
+          <ellipse cx="74" cy="118" rx="54" ry="9" fill="#7a4000" opacity=".45"/>
+
+          <!-- crown body — 5 prominent points, wide & chubby -->
+          <path d="
+            M18,106
+            Q15,84 27,71
+            L10,24 Q7,14 16,17 L43,55
+            L58,14 Q64,2 74,2
+            Q84,2 90,14
+            L105,55 L132,17 Q141,14 138,24
+            L121,71 Q133,84 130,106
+            Z
+          " fill="url(#f-body)" filter="url(#f-shadow)"/>
+
+          <!-- inner shine -->
+          <path d="
+            M25,102
+            Q22,82 33,70
+            L17,27 L43,57
+            L59,16 Q65,6 74,6
+            Q83,6 89,16
+            L105,57 L131,27
+            L115,70 Q126,82 123,102
+            Z
+          " fill="url(#f-shine)" opacity=".45"/>
+
+          <!-- ── decorative filigree lines ── -->
+          <path d="M40,105 Q57,92 74,88 Q91,92 108,105" stroke="#fff5c0" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity=".5"/>
+          <path d="M30,100 Q52,84 74,80 Q96,84 118,100" stroke="#ffe080" stroke-width="1" fill="none" opacity=".3"/>
+
+          <!-- rim band -->
+          <rect x="18" y="98" width="112" height="17" rx="8.5"
+                fill="url(#f-rim)" filter="url(#f-shadow)"/>
+          <rect x="20" y="99" width="108" height="8" rx="5"
+                fill="#fff8d0" opacity=".55"/>
+
+          <!-- rim gems (5 gems along rim) -->
+          <!-- ruby left -->
+          <circle cx="33"  cy="106" r="6" fill="url(#f-ruby)" stroke="#ffe0e8" stroke-width="1.2"/>
+          <ellipse cx="31" cy="104" rx="2.2" ry="1.5" fill="#fff" opacity=".7"/>
+
+          <!-- sapphire mid-left -->
+          <circle cx="55"  cy="106" r="5.5" fill="url(#f-sapph)" stroke="#d0e8ff" stroke-width="1.2"/>
+          <ellipse cx="53" cy="104.2" rx="2" ry="1.3" fill="#fff" opacity=".7"/>
+
+          <!-- emerald center -->
+          <circle cx="74"  cy="107" r="6.5" fill="url(#f-emer)" stroke="#d0ffe8" stroke-width="1.5"/>
+          <ellipse cx="72" cy="105" rx="2.4" ry="1.6" fill="#fff" opacity=".75"/>
+
+          <!-- sapphire mid-right -->
+          <circle cx="93"  cy="106" r="5.5" fill="url(#f-sapph)" stroke="#d0e8ff" stroke-width="1.2"/>
+          <ellipse cx="91" cy="104.2" rx="2" ry="1.3" fill="#fff" opacity=".7"/>
+
+          <!-- ruby right -->
+          <circle cx="115" cy="106" r="6" fill="url(#f-ruby)" stroke="#ffe0e8" stroke-width="1.2"/>
+          <ellipse cx="113" cy="104" rx="2.2" ry="1.5" fill="#fff" opacity=".7"/>
+
+          <!-- center big diamond (octagon) -->
+          <polygon points="74,52 83,57 87,66 83,75 74,80 65,75 61,66 65,57"
+                   fill="url(#f-gem-r)" stroke="#fff8d0" stroke-width="1.8"
+                   filter="url(#f-glow)"/>
+          <!-- inner facets -->
+          <polygon points="74,55 81,59 84,66 81,73 74,77 67,73 64,66 67,59"
+                   fill="#ffe880" opacity=".4"/>
+          <polygon points="74,60 79,64 79,68 74,72 69,68 69,64"
+                   fill="#fff" opacity=".25"/>
+          <ellipse cx="70" cy="58" rx="4" ry="2.5" fill="#fff" opacity=".65"/>
+
+          <!-- side ornament stars -->
+          <polygon points="34,68 35.5,72.5 40,72.5 36.5,75.5 38,80 34,77 30,80 31.5,75.5 28,72.5 32.5,72.5"
+                   fill="#ffe060" stroke="#fff8d0" stroke-width=".8" filter="url(#f-glow)" opacity=".9"/>
+
+          <polygon points="114,68 115.5,72.5 120,72.5 116.5,75.5 118,80 114,77 110,80 111.5,75.5 108,72.5 112.5,72.5"
+                   fill="#ffe060" stroke="#fff8d0" stroke-width=".8" filter="url(#f-glow)" opacity=".9"/>
+
+          <!-- top center star ornament -->
+          <polygon points="74,24 77,32 85,32 79,37 81.5,45 74,40.5 66.5,45 69,37 63,32 71,32"
+                   fill="#fff8c0" stroke="#ffd040" stroke-width="1" filter="url(#f-glow)"/>
+          <circle cx="74" cy="33" r="3" fill="#ffe060" opacity=".8"/>
+
+          <!-- tip balls -->
+          <!-- center top -->
+          <circle cx="74"  cy="5"   r="8.5" fill="#e08000"/>
+          <circle cx="74"  cy="5"   r="8.5" fill="url(#f-ruby)" opacity=".9"/>
+          <circle cx="74"  cy="5"   r="8.5" stroke="#fff8d0" stroke-width="1.5" fill="none"/>
+          <ellipse cx="71" cy="2.5" rx="3.5" ry="2.2" fill="#fff" opacity=".6"/>
+
+          <!-- left tip -->
+          <circle cx="27"  cy="42"  r="7.5" fill="#e08000"/>
+          <circle cx="27"  cy="42"  r="7.5" fill="url(#f-sapph)" opacity=".9"/>
+          <circle cx="27"  cy="42"  r="7.5" stroke="#fff8d0" stroke-width="1.5" fill="none"/>
+          <ellipse cx="24.5" cy="39.5" rx="3" ry="1.8" fill="#fff" opacity=".6"/>
+
+          <!-- right tip -->
+          <circle cx="121" cy="42"  r="7.5" fill="#e08000"/>
+          <circle cx="121" cy="42"  r="7.5" fill="url(#f-emer)" opacity=".9"/>
+          <circle cx="121" cy="42"  r="7.5" stroke="#fff8d0" stroke-width="1.5" fill="none"/>
+          <ellipse cx="118.5" cy="39.5" rx="3" ry="1.8" fill="#fff" opacity=".6"/>
+
+          <!-- left-inner tip -->
+          <circle cx="46"  cy="20"  r="6" fill="#e08000"/>
+          <circle cx="46"  cy="20"  r="6" fill="url(#f-gem-r)" opacity=".9"/>
+          <circle cx="46"  cy="20"  r="6" stroke="#fff8d0" stroke-width="1.2" fill="none"/>
+          <ellipse cx="44" cy="18"  rx="2.4" ry="1.5" fill="#fff" opacity=".55"/>
+
+          <!-- right-inner tip -->
+          <circle cx="102" cy="20"  r="6" fill="#e08000"/>
+          <circle cx="102" cy="20"  r="6" fill="url(#f-gem-r)" opacity=".9"/>
+          <circle cx="102" cy="20"  r="6" stroke="#fff8d0" stroke-width="1.2" fill="none"/>
+          <ellipse cx="100" cy="18" rx="2.4" ry="1.5" fill="#fff" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+    <div class="badge">旗 舰</div>
+    <div class="level-name">FLAGSHIP · LV.3</div>
+  </div>
+
+</div><!-- /cards -->
+
+<!-- ── comparison legend ── -->
+<div style="margin-top:60px;display:flex;gap:32px;flex-wrap:wrap;justify-content:center;">
+  <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 28px;color:rgba(255,255,255,.75);font-size:13px;line-height:2;max-width:520px;">
+    <div style="color:#fff;font-size:14px;font-weight:700;letter-spacing:3px;margin-bottom:10px;">等级区分说明</div>
+    <div>🟤 <b>基础</b> · 铜棕色调，单宝石，三尖简洁造型，朴实稳重</div>
+    <div>🔵 <b>标准</b> · 银蓝色调，蓝宝钻石+侧宝石，五尖造型+星形饰，精致灵动</div>
+    <div>🌟 <b>旗舰</b> · 纯金色调，多彩宝石镶嵌+星形饰+漂浮宝石粒，五尖豪华造型，华丽至尊</div>
+  </div>
+</div>
+
+<div style="margin-top:30px;color:rgba(255,255,255,.25);font-size:11px;letter-spacing:2px;">
+  MEMBERSHIP · CROWN · ICON · SERIES
+</div>
+
+</body>
+</html>

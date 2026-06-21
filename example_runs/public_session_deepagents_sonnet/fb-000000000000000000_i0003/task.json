@@ -1,0 +1,139 @@
+{
+  "task_id": "fb-000000000000000000_i0003",
+  "instance_id": "000000000000000000_i0003",
+  "source_session_id": "000000000000000000",
+  "business_task": null,
+  "big_class": "product_project_delivery",
+  "subclass_id": "product_project_delivery__project_product_plan",
+  "subclass_name": "project product plan",
+  "agent_prompt": "我现在需要做会员等级的图标，参考图形为\"👑\"，等级分为：基础、标准、旗舰，需要用皇冠的不同颜色、配饰、精细度来做区分。要3D造型的，Q一些、可爱一些。\n\n## 交付要求\n请生成 1 个 HTML 页面。文件名可自定，但需与任务内容相关。\n完成后请简短说明产物路径。",
+  "urls": [],
+  "input_fixture_paths": [],
+  "fixtures": [],
+  "evaluation": {
+    "rule_based": [
+      {
+        "kind": "min_length",
+        "chars": 50
+      },
+      {
+        "kind": "no_error_traceback"
+      },
+      {
+        "kind": "no_unresolved_placeholder"
+      },
+      {
+        "kind": "artifact_min_size_by_type",
+        "type": "html",
+        "bytes": 1000
+      },
+      {
+        "kind": "html_valid_by_type",
+        "type": "html",
+        "min_body_chars": 200
+      },
+      {
+        "kind": "artifact_count_by_type",
+        "type": "html",
+        "min": 1
+      }
+    ]
+  },
+  "semantic_rubric": {
+    "id": "semantic_rubric",
+    "scale": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "aggregation": "weighted_mean",
+    "dimensions": [
+      {
+        "id": "grounded_accuracy",
+        "name": "Grounded accuracy",
+        "description": "Whether the answer or artifact is faithful to the task prompt and input materials, without unsupported fabrication.",
+        "weight": 0.3,
+        "judge_guidance": [
+          "HTML页面必须包含三个明确区分的会员等级图标（基础、标准、旗舰），每个图标需有对应的等级标签或名称，不得遗漏任何一个等级。",
+          "三个皇冠图标在颜色上必须有显著差异：基础等级应使用较朴素的颜色（如灰色、铜色或浅蓝），标准等级使用中档颜色（如银色或蓝色），旗舰等级使用最高档颜色（如金色、紫色或渐变色），颜色层次需清晰传达等级高低。",
+          "图标需体现3D立体感，应通过CSS渐变、阴影（box-shadow/drop-shadow）、高光反射等技术手段模拟三维效果，而非平面单色填充；旗舰等级的3D精细度应明显高于基础等级。",
+          "图标风格需符合'Q版可爱'要求：皇冠造型应圆润饱满，比例夸张（如较大的圆角、较粗的轮廓），整体视觉风格活泼而非严肃商务风，可通过CSS或SVG实现卡通化造型。",
+          "三个等级在配饰/装饰元素上需有递进差异：基础等级装饰最少（如无宝石或单色），标准等级增加适量装饰（如少量宝石或简单纹理），旗舰等级装饰最丰富（如多颗宝石、星光效果、特殊纹理或动画），体现精细度的层次感。",
+          "页面整体布局需整洁美观，三个图标应并排或有序排列，具备合理的间距和对齐，背景与图标颜色搭配协调，整体视觉效果达到可直接用于产品展示的水准。",
+          "图标实现应优先使用纯CSS/SVG技术（而非外部图片资源），确保在无网络环境下也能正常渲染；若使用外部字体或图标库，需评估其对整体效果的贡献是否合理。"
+        ]
+      },
+      {
+        "id": "task_relevance",
+        "name": "Task relevance",
+        "description": "Whether the output directly addresses the user's requested business task and constraints.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "HTML页面必须包含三个明确区分的会员等级图标（基础、标准、旗舰），每个图标需有对应的等级标签或名称，不得遗漏任何一个等级。",
+          "三个皇冠图标在颜色上必须有显著差异：基础等级应使用较朴素的颜色（如灰色、铜色或浅蓝），标准等级使用中档颜色（如银色或蓝色），旗舰等级使用最高档颜色（如金色、紫色或渐变色），颜色层次需清晰传达等级高低。",
+          "图标需体现3D立体感，应通过CSS渐变、阴影（box-shadow/drop-shadow）、高光反射等技术手段模拟三维效果，而非平面单色填充；旗舰等级的3D精细度应明显高于基础等级。",
+          "图标风格需符合'Q版可爱'要求：皇冠造型应圆润饱满，比例夸张（如较大的圆角、较粗的轮廓），整体视觉风格活泼而非严肃商务风，可通过CSS或SVG实现卡通化造型。",
+          "三个等级在配饰/装饰元素上需有递进差异：基础等级装饰最少（如无宝石或单色），标准等级增加适量装饰（如少量宝石或简单纹理），旗舰等级装饰最丰富（如多颗宝石、星光效果、特殊纹理或动画），体现精细度的层次感。",
+          "页面整体布局需整洁美观，三个图标应并排或有序排列，具备合理的间距和对齐，背景与图标颜色搭配协调，整体视觉效果达到可直接用于产品展示的水准。",
+          "图标实现应优先使用纯CSS/SVG技术（而非外部图片资源），确保在无网络环境下也能正常渲染；若使用外部字体或图标库，需评估其对整体效果的贡献是否合理。"
+        ]
+      },
+      {
+        "id": "substantive_depth",
+        "name": "Substantive depth",
+        "description": "Whether the output covers the important details, reasoning, tradeoffs, and required content for the task.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "HTML页面必须包含三个明确区分的会员等级图标（基础、标准、旗舰），每个图标需有对应的等级标签或名称，不得遗漏任何一个等级。",
+          "三个皇冠图标在颜色上必须有显著差异：基础等级应使用较朴素的颜色（如灰色、铜色或浅蓝），标准等级使用中档颜色（如银色或蓝色），旗舰等级使用最高档颜色（如金色、紫色或渐变色），颜色层次需清晰传达等级高低。",
+          "图标需体现3D立体感，应通过CSS渐变、阴影（box-shadow/drop-shadow）、高光反射等技术手段模拟三维效果，而非平面单色填充；旗舰等级的3D精细度应明显高于基础等级。",
+          "图标风格需符合'Q版可爱'要求：皇冠造型应圆润饱满，比例夸张（如较大的圆角、较粗的轮廓），整体视觉风格活泼而非严肃商务风，可通过CSS或SVG实现卡通化造型。",
+          "三个等级在配饰/装饰元素上需有递进差异：基础等级装饰最少（如无宝石或单色），标准等级增加适量装饰（如少量宝石或简单纹理），旗舰等级装饰最丰富（如多颗宝石、星光效果、特殊纹理或动画），体现精细度的层次感。",
+          "页面整体布局需整洁美观，三个图标应并排或有序排列，具备合理的间距和对齐，背景与图标颜色搭配协调，整体视觉效果达到可直接用于产品展示的水准。",
+          "图标实现应优先使用纯CSS/SVG技术（而非外部图片资源），确保在无网络环境下也能正常渲染；若使用外部字体或图标库，需评估其对整体效果的贡献是否合理。"
+        ]
+      },
+      {
+        "id": "practical_utility",
+        "name": "Practical utility",
+        "description": "Whether the output is usable for the intended workplace scenario, decision, document, analysis, or deliverable.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "HTML页面必须包含三个明确区分的会员等级图标（基础、标准、旗舰），每个图标需有对应的等级标签或名称，不得遗漏任何一个等级。",
+          "三个皇冠图标在颜色上必须有显著差异：基础等级应使用较朴素的颜色（如灰色、铜色或浅蓝），标准等级使用中档颜色（如银色或蓝色），旗舰等级使用最高档颜色（如金色、紫色或渐变色），颜色层次需清晰传达等级高低。",
+          "图标需体现3D立体感，应通过CSS渐变、阴影（box-shadow/drop-shadow）、高光反射等技术手段模拟三维效果，而非平面单色填充；旗舰等级的3D精细度应明显高于基础等级。",
+          "图标风格需符合'Q版可爱'要求：皇冠造型应圆润饱满，比例夸张（如较大的圆角、较粗的轮廓），整体视觉风格活泼而非严肃商务风，可通过CSS或SVG实现卡通化造型。",
+          "三个等级在配饰/装饰元素上需有递进差异：基础等级装饰最少（如无宝石或单色），标准等级增加适量装饰（如少量宝石或简单纹理），旗舰等级装饰最丰富（如多颗宝石、星光效果、特殊纹理或动画），体现精细度的层次感。",
+          "页面整体布局需整洁美观，三个图标应并排或有序排列，具备合理的间距和对齐，背景与图标颜色搭配协调，整体视觉效果达到可直接用于产品展示的水准。",
+          "图标实现应优先使用纯CSS/SVG技术（而非外部图片资源），确保在无网络环境下也能正常渲染；若使用外部字体或图标库，需评估其对整体效果的贡献是否合理。"
+        ]
+      },
+      {
+        "id": "communication_quality",
+        "name": "Communication quality",
+        "description": "Whether the output is clearly organized, readable, and appropriate for the requested communication format.",
+        "weight": 0.1,
+        "judge_guidance": [
+          "HTML页面必须包含三个明确区分的会员等级图标（基础、标准、旗舰），每个图标需有对应的等级标签或名称，不得遗漏任何一个等级。",
+          "三个皇冠图标在颜色上必须有显著差异：基础等级应使用较朴素的颜色（如灰色、铜色或浅蓝），标准等级使用中档颜色（如银色或蓝色），旗舰等级使用最高档颜色（如金色、紫色或渐变色），颜色层次需清晰传达等级高低。",
+          "图标需体现3D立体感，应通过CSS渐变、阴影（box-shadow/drop-shadow）、高光反射等技术手段模拟三维效果，而非平面单色填充；旗舰等级的3D精细度应明显高于基础等级。",
+          "图标风格需符合'Q版可爱'要求：皇冠造型应圆润饱满，比例夸张（如较大的圆角、较粗的轮廓），整体视觉风格活泼而非严肃商务风，可通过CSS或SVG实现卡通化造型。",
+          "三个等级在配饰/装饰元素上需有递进差异：基础等级装饰最少（如无宝石或单色），标准等级增加适量装饰（如少量宝石或简单纹理），旗舰等级装饰最丰富（如多颗宝石、星光效果、特殊纹理或动画），体现精细度的层次感。",
+          "页面整体布局需整洁美观，三个图标应并排或有序排列，具备合理的间距和对齐，背景与图标颜色搭配协调，整体视觉效果达到可直接用于产品展示的水准。",
+          "图标实现应优先使用纯CSS/SVG技术（而非外部图片资源），确保在无网络环境下也能正常渲染；若使用外部字体或图标库，需评估其对整体效果的贡献是否合理。"
+        ]
+      }
+    ]
+  },
+  "runtime_contract": {
+    "requires_file_output": true,
+    "input_mount": "inputs",
+    "output_mount": "outputs",
+    "filename_policy": "ascii_required"
+  },
+  "task_pack": {
+    "source": "kept_task_pack_dir",
+    "task_dir": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session/0003_fb-000000000000000000_i0003",
+    "pack_dir": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session"
+  },
+  "_fixture_source": "task_pack_dir"
+}

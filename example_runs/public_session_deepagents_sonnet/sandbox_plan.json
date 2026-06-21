@@ -1,0 +1,9 @@
+{
+  "tasks": "<constructed_public_session_run>/15_export/eval_tasks.from_task_pack.jsonl",
+  "out_dir": "example_runs/public_session_deepagents_sonnet",
+  "agent": "deepagents",
+  "model": "claude-sonnet-4-6",
+  "workers": 3,
+  "case_count": 3,
+  "skip_existing": true
+}

@@ -1,0 +1,14 @@
+我现在需要做会员等级的图标，参考图形为""，等级分为：基础、标准、旗舰，需要用皇冠的不同颜色、配饰、精细度来做区分。要3D造型的，Q一些、可爱一些。
+
+## 交付要求
+请生成 1 个 HTML 页面。文件名可自定，但需与任务内容相关。
+完成后请简短说明产物路径。
+
+## Runtime contract
+- You are running inside an open-sandbox workspace.
+- Input files for this task are under `/workspace/inputs/fb-000000000000000000_i0003`.
+- Final deliverable files for this task must be written under `/workspace/outputs/fb-000000000000000000_i0003`.
+- Use ASCII file names for files you create.
+- In your final reply, briefly summarize the work and list generated file paths.
+- This task requires file artifacts; do not only answer in chat.
+- No input files were uploaded for this task.

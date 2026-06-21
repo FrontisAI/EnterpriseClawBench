@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标准办公空间平面布局图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f0;
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #222;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .plan-wrapper {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 60px 80px 80px 80px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  svg text {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+  }
+  .legend {
+    margin-top: 24px;
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #444;
+  }
+  .legend-box {
+    width: 20px;
+    height: 14px;
+    border: 1.5px solid #333;
+  }
+  .legend-box.meeting { background: #dce8f5; }
+  .legend-box.workstation { background: #eaf4ea; }
+  .legend-box.corridor { background: #fafafa; }
+  .note {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<h1>标准办公空间平面布局图</h1>
+<div class="subtitle">俯视 2D 线稿 · 比例 1:50 · 总尺寸 13650mm × 8300mm</div>
+
+<div class="plan-wrapper">
+<!--
+  Scale: 1px = 15mm
+  Total canvas (room interior): 13650/15 = 910px  ×  8300/15 = 553.3px ≈ 553px
+
+  Coordinate system: SVG origin top-left = room top-left corner
+  X → right (East wall on right)
+  Y ↓ down
+
+  ROOMS:
+  ┌─────────────────────────────────────────────┐  ← North wall (top)
+  │                                             │
+  │  [Window on LEFT = West wall]               │  West wall = left side
+  │                                             │
+  │  Large Meeting Rm: bottom-left              │
+  │  4550×2930mm → 303.3×195.3px               │
+  │                                             │
+  └─────────────────────────────────────────────┘  ← South wall (bottom)
+
+  DOOR: Right wall (East), top-right area
+  Small meeting room top-right: 2500×2650mm → 166.7×176.7px
+  Door is on right wall, spaced 1900mm (126.7px) from small meeting room south edge
+
+  Layout coordinates (px, scale 1px=15mm):
+  Room total: W=910, H=553
+
+  === LARGE MEETING ROOM (bottom-left) ===
+  4550mm × 2930mm → 303px × 195px
+  Position: x=0, y=553-195=358  (bottom-left)
+  → rect: x=0, y=358, w=303, h=195
+
+  === SMALL MEETING ROOM (top-right) ===
+  2500mm × 2650mm → 167px × 177px
+  Position: x=910-167=743, y=0  (top-right)
+  → rect: x=743, y=0, w=167, h=177
+
+  === ENTRY DOOR (right wall, top area) ===
+  Door gap from small meeting room = 1900mm = 127px
+  Small meeting room bottom edge y = 177
+  Door position on right wall: y = 177 + 127 = 304 (top of door opening)
+  Door width = 900mm = 60px
+  → Door opening on right wall: from y=304 to y=364 (60px wide)
+
+  === WORKSTATIONS ===
+  Standard desk: 1200mm × 600mm → 80px × 40px
+  Target: 30 workstations
+
+  Available area (excluding meeting rooms and circulation):
+  - Central open area: roughly 13650×8300 minus the two meeting rooms
+  - Need 1500mm (100px) corridor on right side (entry path)
+  - Need aisles between desk clusters: 1200mm (80px) main aisle, 900mm (60px) secondary
+
+  Workstation clusters planned:
+
+  ZONE A — Top-left open area (above large meeting room, left of center)
+  Available: x=0..743 (743px=11145mm), y=0..358 (358px=5370mm)
+  But window on left → desks face east or cluster in rows
+
+  ZONE B — Right-center area (left of small meeting room, below it)
+  Available: x=0..743, y=177..358 for right portion
+
+  Let me place desk clusters systematically:
+
+  DESK ARRANGEMENT (all desks 80px wide × 40px deep, scale 1px=15mm = 1200mm×600mm):
+
+  Cluster 1: Top area, left side — 2 rows × 5 desks facing south (backs to north wall)
+    Row 1 (backs to top wall): y=20, desks x: 20, 100, 180, 260, 340  (5 desks)
+    Row 2 (facing row1): y=20+40+10=70, desks facing north (rotated 180°): y=70, same x
+    Aisle between rows: 10px (150mm) — tight but standard back-to-back
+    Actually use: Row1 y=20..60, Row2 y=60..100 (back-to-back), aisle y=100..160
+
+  Let me use a cleaner grid approach at 1px=15mm:
+
+  Workstation unit: 80×40px (1200mm×600mm)
+  Paired rows (back-to-back): 2×40=80px deep + 60px aisle = 140px per cluster row
+
+  === REVISED LAYOUT ===
+
+  I'll draw everything directly in SVG with precise coordinates.
+
+  Scale factor S = 1/15 (1px per 15mm)
+
+  Room: 910 × 553 (interior, walls 8px thick for exterior, 4px for interior partitions)
+
+  COORDINATES (interior room space, walls excluded):
+  All room positions relative to interior top-left = (0,0)
+
+-->
+<svg id="floorplan"
+     width="970" height="673"
+     viewBox="-30 -60 970 673"
+     xmlns="http://www.w3.org/2000/svg"
+     style="display:block;">
+
+  <defs>
+    <!-- Hatch pattern for walls -->
+    <pattern id="wallHatch" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="1.5"/>
+    </pattern>
+    <!-- Light blue fill for meeting rooms -->
+    <pattern id="meetingFill" x="0" y="0" width="1" height="1">
+      <rect width="1" height="1" fill="#dce8f5"/>
+    </pattern>
+    <!-- Light green fill for workstations -->
+    <pattern id="wsFill" x="0" y="0" width="1" height="1">
+      <rect width="1" height="1" fill="#eaf4ea"/>
+    </pattern>
+  </defs>
+
+  <!-- ==================== OUTER WALLS ==================== -->
+  <!-- Wall thickness = 8px (120mm) exterior, drawn as filled rects -->
+
+  <!-- SVG layout: room interior starts at (8, 8), ends at (918, 561) -->
+  <!-- Interior size: 910 × 553 -->
+
+  <!-- Top wall (exterior) -->
+  <rect x="0" y="0" width="926" height="8" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Bottom wall (exterior) -->
+  <rect x="0" y="553" width="926" height="8" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Left wall (exterior, window wall) -->
+  <rect x="0" y="0" width="8" height="561" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Right wall (exterior) with door opening -->
+  <!-- Right wall top segment: y=8 to y=8+296 = y=8..304 -->
+  <rect x="918" y="0" width="8" height="304" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Right wall bottom segment: y=8+364=372 to y=561 (door opening 60px = 900mm) -->
+  <rect x="918" y="364" width="8" height="197" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Door arc (swing inward) -->
+  <path d="M 918 304 L 858 304" stroke="#333" stroke-width="1.5" fill="none" stroke-dasharray="4,2"/>
+  <path d="M 858 304 A 60 60 0 0 1 918 364" stroke="#333" stroke-width="1.5" fill="none"/>
+  <!-- Door line marker -->
+  <line x1="918" y1="304" x2="918" y2="304" stroke="#333" stroke-width="2"/>
+  <line x1="918" y1="364" x2="918" y2="364" stroke="#333" stroke-width="2"/>
+
+  <!-- ==================== WINDOW (Left wall) ==================== -->
+  <!-- Window represented as triple lines on left wall -->
+  <!-- Full height window: y=8 to y=553 -->
+  <rect x="0" y="8" width="8" height="545" fill="#b8d8f0" stroke="#5599cc" stroke-width="1"/>
+  <!-- Window pane lines -->
+  <line x1="0" y1="69" x2="8" y2="69" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="130" x2="8" y2="130" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="191" x2="8" y2="191" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="252" x2="8" y2="252" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="313" x2="8" y2="313" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="374" x2="8" y2="374" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="435" x2="8" y2="435" stroke="#5599cc" stroke-width="0.8"/>
+  <line x1="0" y1="496" x2="8" y2="496" stroke="#5599cc" stroke-width="0.8"/>
+
+  <!-- Window label -->
+  <text x="-25" y="290" font-size="10" fill="#2266aa" text-anchor="middle" transform="rotate(-90,-25,290)" font-weight="bold">采光窗（西向）</text>
+
+  <!-- ==================== ROOM INTERIOR FLOOR ==================== -->
+  <rect x="8" y="8" width="910" height="545" fill="#fafaf8" stroke="none"/>
+
+  <!-- ==================== LARGE MEETING ROOM (bottom-left) ==================== -->
+  <!-- 4550mm × 2930mm → 303px × 195px -->
+  <!-- Position: x=8, y=8+545-195=358 (bottom-left interior) -->
+  <!-- Interior partition walls (4px thick) -->
+
+  <!-- Large meeting room fill -->
+  <rect x="8" y="363" width="307" height="198" fill="#dce8f5" stroke="none"/>
+
+  <!-- Right wall of large meeting room (vertical partition) -->
+  <rect x="311" y="363" width="4" height="198" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Top wall of large meeting room (horizontal partition) -->
+  <rect x="8" y="363" width="307" height="4" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Door in large meeting room (on top wall, toward right side) -->
+  <!-- Door opening: 900mm=60px, positioned at x=240..300 on top wall -->
+  <rect x="240" y="363" width="60" height="4" fill="#fafaf8" stroke="none"/>
+  <!-- Door frame markers -->
+  <line x1="240" y1="363" x2="240" y2="367" stroke="#333" stroke-width="1.5"/>
+  <line x1="300" y1="363" x2="300" y2="367" stroke="#333" stroke-width="1.5"/>
+  <!-- Door swing arc -->
+  <path d="M 240 367 A 60 60 0 0 0 300 367" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+  <path d="M 240 367 L 240 427" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+
+  <!-- Large meeting room label -->
+  <text x="160" y="450" font-size="13" fill="#1a3a5c" text-anchor="middle" font-weight="bold">大会议室</text>
+  <text x="160" y="468" font-size="10" fill="#3a6090" text-anchor="middle">4550 × 2930</text>
+
+  <!-- Conference table (large meeting room): 3600×1200mm → 240×80px, centered -->
+  <!-- Room interior: x=8..311, y=367..561 → center x=159, center y=464 -->
+  <rect x="39" y="424" width="240" height="80" fill="none" stroke="#2266aa" stroke-width="1.2" rx="4"/>
+  <!-- Chairs around table (simplified) -->
+  <!-- Top chairs -->
+  <rect x="55" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="87" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="119" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="151" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="183" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="215" y="416" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <!-- Bottom chairs -->
+  <rect x="55" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="87" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="119" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="151" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="183" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="215" y="504" width="20" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <!-- Left chairs -->
+  <rect x="31" y="440" width="8" height="20" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="31" y="468" width="8" height="20" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <!-- Right chairs -->
+  <rect x="279" y="440" width="8" height="20" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="279" y="468" width="8" height="20" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+
+  <!-- ==================== SMALL MEETING ROOM (top-right) ==================== -->
+  <!-- 2500mm × 2650mm → 167px × 177px -->
+  <!-- Position: x=918-167=751, y=8 (top-right interior) -->
+
+  <!-- Small meeting room fill -->
+  <rect x="751" y="8" width="171" height="181" fill="#dce8f5" stroke="none"/>
+
+  <!-- Left wall of small meeting room (vertical partition) -->
+  <rect x="751" y="8" width="4" height="181" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+  <!-- Bottom wall of small meeting room (horizontal partition) -->
+  <rect x="751" y="185" width="171" height="4" fill="url(#wallHatch)" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Door in small meeting room (on bottom wall) -->
+  <!-- Door opening: 900mm=60px at x=800..860 -->
+  <rect x="800" y="185" width="60" height="4" fill="#fafaf8" stroke="none"/>
+  <line x1="800" y1="185" x2="800" y2="189" stroke="#333" stroke-width="1.5"/>
+  <line x1="860" y1="185" x2="860" y2="189" stroke="#333" stroke-width="1.5"/>
+  <path d="M 800 185 L 800 125" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+  <path d="M 800 185 A 60 60 0 0 1 860 185" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+
+  <!-- Small meeting room label -->
+  <text x="837" y="92" font-size="12" fill="#1a3a5c" text-anchor="middle" font-weight="bold">小会议室</text>
+  <text x="837" y="108" font-size="10" fill="#3a6090" text-anchor="middle">2500 × 2650</text>
+
+  <!-- Small meeting table: 1800×900mm → 120×60px -->
+  <rect x="777" y="116" width="120" height="60" fill="none" stroke="#2266aa" stroke-width="1.2" rx="3"/>
+  <!-- Chairs -->
+  <rect x="793" y="108" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="823" y="108" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="853" y="108" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="793" y="176" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="823" y="176" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="853" y="176" width="18" height="8" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="769" y="126" width="8" height="16" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+  <rect x="769" y="150" width="8" height="16" fill="none" stroke="#2266aa" stroke-width="1" rx="2"/>
+
+  <!-- ==================== ENTRY DOOR LABEL ==================== -->
+  <!-- Door on right wall, opening y=304..364 -->
+  <text x="940" y="337" font-size="10" fill="#333" text-anchor="start">入户门</text>
+  <text x="940" y="350" font-size="9" fill="#666" text-anchor="start">W900</text>
+  <!-- Arrow pointing to door -->
+  <line x1="938" y1="334" x2="926" y2="334" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- ==================== WORKSTATIONS ==================== -->
+  <!--
+    WORKSTATION LAYOUT PLAN
+    Each desk: 80px wide (1200mm) × 40px deep (600mm)
+    Target: 30 desks
+
+    Available open floor:
+    - Top-left zone (A): x=8..751, y=8..363  → 743×355px (11145×5325mm)
+      But large meeting room at bottom-left takes x=8..315, y=363..561
+      So top-left zone is fully open: 743×355px
+
+    - Bottom-right zone (B): x=315..918, y=363..561 → 603×198px
+      (Right of large meeting room, above bottom wall)
+
+    Strategy:
+    - Zone A (main): arrange 5 clusters of 2 rows × 3 desks = 30 desks
+
+    Corridor plan:
+    - Main horizontal aisle: y=190..250 (60px = 900mm) divides top and bottom halves of zone A
+    - Right side corridor: x=840..918 (78px = 1170mm) for circulation to door
+
+    CLUSTER ARRANGEMENT in Zone A:
+    Columns: 3 column groups, each group = 2 desks side by side (2×80=160px + 15px gap = 175px)
+    Rows: 5 row groups = 2 rows back-to-back (2×40=80px) + 60px aisle = 140px each
+
+    Let's use 5 rows × 6 columns = 30 desks, arranged as back-to-back pairs:
+
+    Available width: x=8 to x=840 (right side corridor) = 832px
+    5 columns of desks: each desk 80px + 12px gap = 92px, 5 cols = 460px
+    Or 6 columns: 6×80=480px + 5×12=60px = 540px ← fits
+
+    Available height: y=8 to y=363 (above large meeting room) = 355px
+    Need: 3 row-pairs × (80+60)px = 3×140=420px — too tall
+    Try: split into 2 row-pairs (top) + extra in bottom-right
+
+    REVISED: 2-row arrangement:
+    Row pair 1 (top): y=20..100 (2 rows back-to-back, 80px total)
+    Aisle: y=100..160 (60px)
+    Row pair 2: y=160..240 (2 rows back-to-back, 80px)
+    Aisle: y=240..300 (60px)
+    Row pair 3 (partial or single row): y=300..340 (40px single row)
+
+    COLUMN layout: x from 20, 6 desks per row, spacing 92px
+    Desk positions (x start): 20, 112, 204, 296, 388, 480, 572, 664, 756 → but 756+80=836 ✓
+
+    Let me plan exactly 30 desks:
+
+    === ZONE A: TOP HALF (y=20..100) ===
+    Row A1 (facing south, back to north wall): y=20, 5 desks at x: 20,112,204,296,388 → 5 desks
+    Row A2 (back-to-back with A1, facing north): y=60, same x positions → 5 desks
+    Sub-aisle between A1 and A2: none (back-to-back)
+    Aisle below A2: y=100..160
+
+    === ZONE A: MID (y=160..240) ===
+    Row B1 (facing south): y=160, 5 desks at x: 20,112,204,296,388 → 5 desks
+    Row B2 (back-to-back): y=200, same x → 5 desks
+    Aisle below: y=240..300
+
+    === ZONE A: LOWER (y=300..340) ===
+    Row C1: y=300, 5 desks at x: 20,112,204,296,388 → 5 desks
+
+    === BOTTOM-RIGHT ZONE (right of large meeting room) ===
+    Row D1: y=380, x: 330,422,514,606,698 → 5 desks
+
+    Total: 5+5+5+5+5+5 = 30 ✓
+
+    But Row C1 (y=300) and large meeting room top (y=363): gap = 63-40=23px=345mm — tight, need aisle
+    Let me move Row C1 to y=290: gap to room = 363-290-40=33px=495mm ✓ (barely)
+
+    Also Row D1: y=380..420, within bottom-right zone y=363..561 → y_start from 363+8=371
+    Bottom-right zone: x=315..918 minus right corridor x=840..918 → x=315..840=525px
+    5 desks at 92px spacing: 5×80+4×12=448px, start at x=321 → x: 321,413,505,597,689 (end=769 ✓)
+    Row D: y=376..416 (single row facing south/entry side)
+
+    Wait — I need AISLE in bottom-right too. Let me put 2 rows back-to-back:
+    Actually I already have 5+5+5+5+5 = 25 + need 5 more.
+    Let me redo:
+
+    FINAL PLAN (30 desks):
+    Zone A rows (in top zone, y=20..340, x=20..836):
+      Row A1: y=20,  6 desks x: 20,112,204,296,388,480  → 6 desks
+      Row A2: y=60,  6 desks x: 20,112,204,296,388,480  → 6 desks (back-to-back with A1)
+      [aisle y=100..160]
+      Row B1: y=160, 6 desks x: 20,112,204,296,388,480  → 6 desks
+      Row B2: y=200, 6 desks x: 20,112,204,296,388,480  → 6 desks (back-to-back)
+      [aisle y=240..300]
+      Row C:  y=300, 6 desks x: 20,112,204,296,388,480  → 6 desks (single row)
+    Total A: 6+6+6+6+6=30 ✓
+
+    But check right bound: 480+80=560 < 751 (small meeting room left edge) ✓
+    Check Row C bottom: 300+40=340, gap to large meeting room top (363): 23px = 345mm — too narrow!
+    Need at least 45px (675mm) for aisle.
+
+    Move Row C up to y=280: 280+40=320, gap to y=363 = 43px = 645mm ✓ (marginally OK)
+    Or y=270: gap=53px=795mm ✓
+
+    Final adjusted Y positions:
+    Row A1: y=22
+    Row A2: y=62 (back-to-back, 40px desk + 0 gap to A2 facing opposite direction)
+    Aisle: y=102..162
+    Row B1: y=162
+    Row B2: y=202
+    Aisle: y=242..302
+    Row C: y=302 → bottom=342, gap to meeting room top (363): 21px... still tight.
+
+    Hmm, let me check: large meeting room top wall is at y=363 (interior coordinate).
+    But I need a visual aisle. Let me use y=290 for Row C:
+    Row C bottom = 290+40=330, gap to 363 = 33px = 495mm — acceptable for side corridor.
+
+    Actually, there's no corridor needed between Row C and the meeting room since the aisle runs horizontally at y=242..302.
+    The gap of 33px between Row C and meeting room is a natural boundary.
+    Let me use y=288 for Row C to have a 35px gap.
+
+    FINAL FINAL POSITIONS:
+    Row A1: y=22 (facing south — chair side at bottom, desk up)
+    Row A2: y=62 (facing north — chair side at top) — back-to-back pair
+    Row B1: y=162
+    Row B2: y=202
+    Row C1: y=290 (single row, facing south)
+    Row C2: y=330 (REMOVED — too close to meeting room)
+
+    Hmm — 5 rows of 6 = 30. That works!
+    A1+A2+B1+B2 = 24 desks, Row C = 6 desks. Total = 30. ✓
+
+    Row C at y=288: bottom=328, gap to meeting room (363)=35px=525mm ✓
+
+    X positions for 6 desks: 20, 112, 204, 296, 388, 480
+    Check: 480+80=560 << 755 (partition left edge) ✓
+
+    Now let me also check small meeting room:
+    Small meeting room: x=751..922, y=8..189
+    Row A1 at y=22: extends to y=62, x goes to 560 — no overlap with small meeting room ✓
+    Row A2 at y=62: extends to y=102, x goes to 560 ✓
+
+    CORRIDOR on right side (x=560..755): this is walkway space, no desks.
+    This gives a main circulation zone from the entry door (right wall, y=304..364) running horizontally.
+
+    Desk numbering:
+    Row A1 (facing S): desks 1-6 (y=22, backs at y=22, chairs at y=62 side facing down but back-to-back means...)
+
+    Actually: back-to-back means A1 faces down (chairs at y=62) and A2 faces up (chairs at y=62) — they share the y=62 line.
+    Visual representation: desk rectangle + small chair rectangle on the "front" side.
+
+    For row A1 (desks face DOWN / south): desk rect y=22..62(40px), chairs shown below at y=62..68
+    For row A2 (desks face UP / north): desk rect y=62..102(40px)... wait that overlaps!
+
+    Back-to-back means:
+    A1 desk: y=22..62 (faces south, chair side at y=62)
+    A2 desk: y=62..102 — NO, they're BACK to back, so A1 is y=22..62, A2 is at y=62 touching, extending y=62..102? That's 80px total for 2 desks.
+
+    Let me just make it clean:
+    Row A1 desk area: y=25..65 (40px deep)
+    Row A2 desk area: y=65..105 (40px deep, back-to-back with A1)
+    These two rows share the y=65 line — that's the "back" wall between them.
+    Chair indicators: A1 chairs below desk at y=65..73 (8px strip)
+    A2 chairs above desk at y=17..25 ... no wait:
+
+    A1 faces SOUTH: backs toward north, chairs on south side → chair strip at y=65..73
+    A2 faces NORTH: backs toward south, chairs on north side → chair strip at y=17..25
+
+    But A2 backs should touch A1 backs... Let me simplify:
+    Row pair 1:
+      Desk group 1 (A1) faces south: desk y=24..64, chairs at y=64..72
+      Desk group 2 (A2) faces north: desk y=64..104, chairs at y=16..24
+    These two rows touch at y=64 (back-to-back)
+
+    Then aisle: y=104..164
+
+    Row pair 2:
+      B1 faces south: desk y=164..204, chairs at y=204..212
+      B2 faces north: desk y=204..244, chairs at y=156..164
+    Aisle: y=244..292
+
+    Single row C:
+      C1 faces south: desk y=292..332, chairs at y=332..340
+    Gap to meeting room (y=363): 23px... too small for a chair reach area
+    Move C1 up: desk y=278..318, chairs y=318..326, gap to meeting=37px ✓
+
+    Actually for the drawing I'll just show desks as rectangles with a thin line indicating the front (sitting side).
+
+    Let me now carefully compute pixel coordinates and draw:
+
+    X desk starts: 22, 114, 206, 298, 390, 482
+    (each desk 80px wide, gap 12px between, total 6×80+5×12=540px, ending at 482+80=562)
+
+    Row pair 1:
+      A1 desks: x=22..102, 114..194, 206..286, 298..378, 390..470, 482..562  y=26..66
+      A2 desks: same x,  y=66..106
+      (back-to-back at y=66)
+      Chair indicators A1 (south side): y=66..74
+      Chair indicators A2 (north side): y=18..26
+
+    Row pair 2:
+      B1 desks: y=166..206
+      B2 desks: y=206..246
+      Chair indicators B1 (south): y=206..214
+      Chair indicators B2 (north): y=158..166
+
+    Row C (single):
+      C desks: y=282..322
+      Chair indicators C (south): y=322..330
+
+    Total desks: 6+6+6+6+6=30 ✓
+
+    Numbers: label each desk 1-30
+    A1: 1-6 (left to right)
+    A2: 7-12
+    B1: 13-18
+    B2: 19-24
+    C: 25-30
+  -->
+
+  <!-- Arrow marker for dimensions -->
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#333"/>
+    </marker>
+    <marker id="arrowR" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L0,6 L6,3 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- ===== WORKSTATION AREAS BACKGROUND ===== -->
+  <!-- Open office zone background -->
+  <rect x="8" y="8" width="743" height="355" fill="#f8fdf8" stroke="none"/>
+  <rect x="8" y="8" width="743" height="355" fill="none" stroke="#aaccaa" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- ===== WORKSTATIONS - ROW PAIR 1 (A1 + A2) ===== -->
+  <!-- A1: y=26..66, facing south -->
+  <!-- A2: y=66..106, facing north -->
+
+  <!-- Row A background band -->
+  <rect x="16" y="18" width="554" height="96" fill="#eaf4ea" stroke="#99bb99" stroke-width="0.8" stroke-dasharray="2,2" rx="2"/>
+
+  <!-- A1 desks (6 desks) -->
+  <rect x="22" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="22" y1="66" x2="102" y2="66" stroke="#2a6a2a" stroke-width="2"/> <!-- front line -->
+  <text x="62" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">1</text>
+
+  <rect x="114" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="114" y1="66" x2="194" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="154" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">2</text>
+
+  <rect x="206" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="206" y1="66" x2="286" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="246" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">3</text>
+
+  <rect x="298" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="298" y1="66" x2="378" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="338" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">4</text>
+
+  <rect x="390" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="390" y1="66" x2="470" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="430" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">5</text>
+
+  <rect x="482" y="26" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="482" y1="66" x2="562" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="522" y="50" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">6</text>
+
+  <!-- A2 desks (facing north, backs touch A1 backs at y=66) -->
+  <rect x="22" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="22" y1="66" x2="102" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="62" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">7</text>
+
+  <rect x="114" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="114" y1="66" x2="194" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="154" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">8</text>
+
+  <rect x="206" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="206" y1="66" x2="286" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="246" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">9</text>
+
+  <rect x="298" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="298" y1="66" x2="378" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="338" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">10</text>
+
+  <rect x="390" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="390" y1="66" x2="470" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="430" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">11</text>
+
+  <rect x="482" y="66" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="482" y1="66" x2="562" y2="66" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="522" y="90" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">12</text>
+
+  <!-- Chair indicators A1 (south side, y=66..74) -->
+  <rect x="27" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="49" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="71" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="119" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="141" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="163" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="211" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="233" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="255" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="303" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="325" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="347" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="395" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="417" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="439" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="487" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="509" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="531" y="66" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+
+  <!-- Aisle label between row pairs 1 and 2 -->
+  <text x="290" y="140" font-size="9" fill="#888" text-anchor="middle" font-style="italic">— 主走道 1200mm —</text>
+  <line x1="16" y1="132" x2="570" y2="132" stroke="#bbb" stroke-width="0.8" stroke-dasharray="6,3"/>
+
+  <!-- ===== WORKSTATIONS - ROW PAIR 2 (B1 + B2) ===== -->
+  <!-- Row B background band -->
+  <rect x="16" y="158" width="554" height="96" fill="#eaf4ea" stroke="#99bb99" stroke-width="0.8" stroke-dasharray="2,2" rx="2"/>
+
+  <!-- B1 desks y=166..206, facing south -->
+  <rect x="22" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="22" y1="206" x2="102" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="62" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">13</text>
+
+  <rect x="114" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="114" y1="206" x2="194" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="154" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">14</text>
+
+  <rect x="206" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="206" y1="206" x2="286" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="246" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">15</text>
+
+  <rect x="298" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="298" y1="206" x2="378" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="338" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">16</text>
+
+  <rect x="390" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="390" y1="206" x2="470" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="430" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">17</text>
+
+  <rect x="482" y="166" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="482" y1="206" x2="562" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="522" y="190" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">18</text>
+
+  <!-- B2 desks y=206..246, facing north (back-to-back with B1) -->
+  <rect x="22" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="22" y1="206" x2="102" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="62" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">19</text>
+
+  <rect x="114" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="114" y1="206" x2="194" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="154" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">20</text>
+
+  <rect x="206" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="206" y1="206" x2="286" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="246" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">21</text>
+
+  <rect x="298" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="298" y1="206" x2="378" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="338" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">22</text>
+
+  <rect x="390" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="390" y1="206" x2="470" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="430" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">23</text>
+
+  <rect x="482" y="206" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="482" y1="206" x2="562" y2="206" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="522" y="230" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">24</text>
+
+  <!-- Chair indicators B1/B2 shared line -->
+  <rect x="27" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="49" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="71" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="119" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="141" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="163" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="211" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="233" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="255" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="303" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="325" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="347" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="395" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="417" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="439" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="487" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="509" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="531" y="206" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+
+  <!-- Aisle label between row pairs 2 and 3 -->
+  <text x="290" y="272" font-size="9" fill="#888" text-anchor="middle" font-style="italic">— 主走道 1200mm —</text>
+  <line x1="16" y1="264" x2="570" y2="264" stroke="#bbb" stroke-width="0.8" stroke-dasharray="6,3"/>
+
+  <!-- ===== WORKSTATIONS - ROW C (single row, y=284..324) ===== -->
+  <!-- Row C background band -->
+  <rect x="16" y="276" width="554" height="54" fill="#eaf4ea" stroke="#99bb99" stroke-width="0.8" stroke-dasharray="2,2" rx="2"/>
+
+  <!-- C desks y=284..324, facing south -->
+  <rect x="22" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="22" y1="324" x2="102" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="62" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">25</text>
+
+  <rect x="114" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="114" y1="324" x2="194" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="154" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">26</text>
+
+  <rect x="206" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="206" y1="324" x2="286" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="246" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">27</text>
+
+  <rect x="298" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="298" y1="324" x2="378" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="338" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">28</text>
+
+  <rect x="390" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="390" y1="324" x2="470" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="430" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">29</text>
+
+  <rect x="482" y="284" width="80" height="40" fill="#fff" stroke="#2a6a2a" stroke-width="1.2"/>
+  <line x1="482" y1="324" x2="562" y2="324" stroke="#2a6a2a" stroke-width="2"/>
+  <text x="522" y="308" font-size="7.5" fill="#1a4a1a" text-anchor="middle" font-weight="bold">30</text>
+
+  <!-- Chair indicators C (south side) -->
+  <rect x="27" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="49" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="71" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="119" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="141" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="163" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="211" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="233" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="255" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="303" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="325" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="347" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="395" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="417" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="439" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="487" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="509" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+  <rect x="531" y="324" width="14" height="8" fill="#c8e6c8" stroke="#2a6a2a" stroke-width="0.8" rx="1"/>
+
+  <!-- ===== OPEN OFFICE ZONE LABEL ===== -->
+  <text x="640" y="290" font-size="12" fill="#2a5a2a" text-anchor="middle" font-weight="bold">开放办公区</text>
+  <text x="640" y="308" font-size="10" fill="#3a7a3a" text-anchor="middle">共 30 工位</text>
+
+  <!-- Right circulation corridor -->
+  <rect x="570" y="189" width="181" height="174" fill="#f0f4f0" stroke="#aaa" stroke-width="0.8" stroke-dasharray="4,3" rx="2"/>
+  <text x="656" y="280" font-size="10" fill="#666" text-anchor="middle">公共走廊</text>
+  <text x="656" y="293" font-size="9" fill="#888" text-anchor="middle">~2865mm</text>
+
+  <!-- ===== CIRCULATION PATH (entry to workstations) ===== -->
+  <!-- Vertical corridor from entry door down and left -->
+  <rect x="840" y="189" width="78" height="174" fill="#f5f0e8" stroke="#ccaa66" stroke-width="0.8" stroke-dasharray="4,3" rx="2"/>
+  <text x="879" y="275" font-size="9" fill="#997744" text-anchor="middle" font-style="italic">入口</text>
+  <text x="879" y="287" font-size="9" fill="#997744" text-anchor="middle" font-style="italic">走廊</text>
+
+  <!-- ===== DIMENSION LINES ===== -->
+
+  <!-- === OUTER DIMENSIONS === -->
+
+  <!-- Total width (top, outside) -->
+  <line x1="0" y1="-18" x2="926" y2="-18" stroke="#333" stroke-width="1"/>
+  <line x1="0" y1="-22" x2="0" y2="-14" stroke="#333" stroke-width="1"/>
+  <line x1="926" y1="-22" x2="926" y2="-14" stroke="#333" stroke-width="1"/>
+  <text x="463" y="-24" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">13650</text>
+
+  <!-- Total height (right side, outside) -->
+  <line x1="944" y1="0" x2="944" y2="561" stroke="#333" stroke-width="1"/>
+  <line x1="940" y1="0" x2="948" y2="0" stroke="#333" stroke-width="1"/>
+  <line x1="940" y1="561" x2="948" y2="561" stroke="#333" stroke-width="1"/>
+  <text x="958" y="285" font-size="11" fill="#333" text-anchor="middle" font-weight="bold" transform="rotate(90,958,285)">8300</text>
+
+  <!-- === LARGE MEETING ROOM DIMENSIONS === -->
+  <!-- Width (bottom, internal) -->
+  <line x1="8" y1="580" x2="315" y2="580" stroke="#555" stroke-width="0.8"/>
+  <line x1="8" y1="576" x2="8" y2="584" stroke="#555" stroke-width="0.8"/>
+  <line x1="315" y1="576" x2="315" y2="584" stroke="#555" stroke-width="0.8"/>
+  <text x="162" y="596" font-size="10" fill="#555" text-anchor="middle">4550</text>
+
+  <!-- Height (left, internal) -->
+  <line x1="-16" y1="363" x2="-16" y2="561" stroke="#555" stroke-width="0.8"/>
+  <line x1="-20" y1="363" x2="-12" y2="363" stroke="#555" stroke-width="0.8"/>
+  <line x1="-20" y1="561" x2="-12" y2="561" stroke="#555" stroke-width="0.8"/>
+  <text x="-30" y="467" font-size="10" fill="#555" text-anchor="middle" transform="rotate(-90,-30,467)">2930</text>
+
+  <!-- === SMALL MEETING ROOM DIMENSIONS === -->
+  <!-- Width (top, internal) -->
+  <line x1="751" y1="-18" x2="922" y2="-18" stroke="#555" stroke-width="0.8"/>
+  <!-- Reuse top dim line; just add label below -->
+  <line x1="751" y1="-35" x2="922" y2="-35" stroke="#555" stroke-width="0.8"/>
+  <line x1="751" y1="-39" x2="751" y2="-31" stroke="#555" stroke-width="0.8"/>
+  <line x1="922" y1="-39" x2="922" y2="-31" stroke="#555" stroke-width="0.8"/>
+  <text x="837" y="-41" font-size="10" fill="#555" text-anchor="middle">2500</text>
+
+  <!-- Height (right, inside) - actually shown on right wall area -->
+  <line x1="930" y1="8" x2="930" y2="189" stroke="#555" stroke-width="0.8"/>
+  <line x1="926" y1="8" x2="934" y2="8" stroke="#555" stroke-width="0.8"/>
+  <line x1="926" y1="189" x2="934" y2="189" stroke="#555" stroke-width="0.8"/>
+  <text x="946" y="100" font-size="10" fill="#555" text-anchor="middle" transform="rotate(90,946,100)">2650</text>
+
+  <!-- === DOOR GAP DIMENSION (right wall) === -->
+  <!-- Gap from small meeting room bottom to door: 1900mm = 127px -->
+  <!-- Small meeting room bottom (interior): y=189 -->
+  <!-- Door top: y=304 -->
+  <line x1="933" y1="189" x2="933" y2="304" stroke="#555" stroke-width="0.8"/>
+  <line x1="929" y1="189" x2="937" y2="189" stroke="#555" stroke-width="0.8"/>
+  <line x1="929" y1="304" x2="937" y2="304" stroke="#555" stroke-width="0.8"/>
+  <text x="946" y="250" font-size="10" fill="#dd6600" text-anchor="middle" font-weight="bold" transform="rotate(90,946,250)">1900</text>
+
+  <!-- === DESK DIMENSIONS (callout) === -->
+  <!-- Show one desk dimension -->
+  <line x1="22" y1="18" x2="102" y2="18" stroke="#555" stroke-width="0.7"/>
+  <line x1="22" y1="15" x2="22" y2="21" stroke="#555" stroke-width="0.7"/>
+  <line x1="102" y1="15" x2="102" y2="21" stroke="#555" stroke-width="0.7"/>
+  <text x="62" y="14" font-size="8" fill="#556655" text-anchor="middle">1200</text>
+
+  <line x1="104" y1="26" x2="104" y2="66" stroke="#555" stroke-width="0.7"/>
+  <line x1="101" y1="26" x2="107" y2="26" stroke="#555" stroke-width="0.7"/>
+  <line x1="101" y1="66" x2="107" y2="66" stroke="#555" stroke-width="0.7"/>
+  <text x="110" y="50" font-size="8" fill="#556655" text-anchor="start">600</text>
+
+  <!-- Row group bracket labels -->
+  <text x="585" y="72" font-size="9" fill="#444" text-anchor="start" font-style="italic">A组 (1-12)</text>
+  <text x="585" y="212" font-size="9" fill="#444" text-anchor="start" font-style="italic">B组 (13-24)</text>
+  <text x="585" y="308" font-size="9" fill="#444" text-anchor="start" font-style="italic">C组 (25-30)</text>
+
+  <!-- North/South/East/West compass -->
+  <g transform="translate(880, 490)">
+    <circle cx="0" cy="0" r="22" fill="white" stroke="#999" stroke-width="1"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#333" stroke-width="1.5"/>
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#333" stroke-width="1.5"/>
+    <polygon points="0,-18 -4,-8 4,-8" fill="#cc2222"/>
+    <text x="0" y="-20" font-size="9" fill="#cc2222" text-anchor="middle" font-weight="bold">N</text>
+    <text x="0" y="30" font-size="9" fill="#333" text-anchor="middle">S</text>
+    <text x="-26" y="4" font-size="9" fill="#333" text-anchor="middle">W</text>
+    <text x="26" y="4" font-size="9" fill="#333" text-anchor="middle">E</text>
+  </g>
+
+  <!-- Window orientation note -->
+  <text x="-20" y="8" font-size="9" fill="#2266aa" text-anchor="start">↑ 西侧采光窗</text>
+
+  <!-- Entry door dimension tick on right wall -->
+  <line x1="918" y1="304" x2="926" y2="304" stroke="#333" stroke-width="1.5"/>
+  <line x1="918" y1="364" x2="926" y2="364" stroke="#333" stroke-width="1.5"/>
+  <text x="936" y="330" font-size="9" fill="#333" text-anchor="start">900</text>
+  <line x1="933" y1="304" x2="933" y2="364" stroke="#555" stroke-width="0.8"/>
+  <line x1="929" y1="304" x2="937" y2="304" stroke="#555" stroke-width="0.8"/>
+  <line x1="929" y1="364" x2="937" y2="364" stroke="#555" stroke-width="0.8"/>
+
+  <!-- Scale bar at bottom -->
+  <g transform="translate(600, 590)">
+    <line x1="0" y1="0" x2="200" y2="0" stroke="#333" stroke-width="1.5"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#333" stroke-width="1.5"/>
+    <line x1="100" y1="-3" x2="100" y2="3" stroke="#333" stroke-width="1.2"/>
+    <line x1="200" y1="-4" x2="200" y2="4" stroke="#333" stroke-width="1.5"/>
+    <rect x="0" y="0" width="50" height="6" fill="#333"/>
+    <rect x="50" y="0" width="50" height="6" fill="#fff" stroke="#333" stroke-width="0.5"/>
+    <rect x="100" y="0" width="50" height="6" fill="#333"/>
+    <rect x="150" y="0" width="50" height="6" fill="#fff" stroke="#333" stroke-width="0.5"/>
+    <text x="0" y="18" font-size="9" fill="#333" text-anchor="middle">0</text>
+    <text x="100" y="18" font-size="9" fill="#333" text-anchor="middle">1500mm</text>
+    <text x="200" y="18" font-size="9" fill="#333" text-anchor="middle">3000mm</text>
+    <text x="100" y="-8" font-size="9" fill="#333" text-anchor="middle">比例尺 1:50</text>
+  </g>
+
+  <!-- === OUTER WALL BORDER (redraw on top for clarity) === -->
+  <rect x="0" y="0" width="926" height="561" fill="none" stroke="#333" stroke-width="2.5"/>
+
+  <!-- Aisle flow arrows -->
+  <defs>
+    <marker id="flowArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#cc8800" opacity="0.7"/>
+    </marker>
+  </defs>
+  <!-- Arrow from door inward -->
+  <line x1="858" y1="334" x2="570" y2="334" stroke="#cc8800" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#flowArrow)" opacity="0.7"/>
+  <!-- Arrow upward to small meeting -->
+  <line x1="840" y1="189" x2="840" y2="100" stroke="#cc8800" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#flowArrow)" opacity="0.7"/>
+  <!-- Arrow left to workstations -->
+  <line x1="570" y1="334" x2="570" y2="200" stroke="#cc8800" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#flowArrow)" opacity="0.7"/>
+
+</svg>
+</div>
+
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-box meeting"></div>
+    <span>会议室</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-box workstation"></div>
+    <span>开放办公工位（共30个）</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-box corridor"></div>
+    <span>公共走廊 / 动线区域</span>
+  </div>
+  <div class="legend-item" style="gap:4px">
+    <svg width="20" height="14"><line x1="0" y1="7" x2="20" y2="7" stroke="#5599cc" stroke-width="3"/></svg>
+    <span>采光窗（西向全幅）</span>
+  </div>
+  <div class="legend-item" style="gap:4px">
+    <svg width="20" height="14"><line x1="0" y1="7" x2="16" y2="7" stroke="#cc8800" stroke-width="1.5" stroke-dasharray="4,2"/><polygon points="14,4 20,7 14,10" fill="#cc8800"/></svg>
+    <span>主要动线</span>
+  </div>
+</div>
+
+<div class="note">
+  <strong>空间说明：</strong>总尺寸 13650 × 8300mm｜比例 1:50｜工位规格 1200 × 600mm<br>
+  大会议室（西南）：4550 × 2930mm，可容纳约 12 人｜小会议室（东北）：2500 × 2650mm，可容纳约 6 人<br>
+  入户门（东墙）：距小会议室 1900mm，门宽 900mm｜采光窗：西侧整面墙，南北向全覆盖<br>
+  工位按背靠背成对排布（A、B 组各 12 工位）+ 单列 C 组（6 工位），共 30 个工位，主走道净宽 1200mm
+</div>
+
+</body>
+</html>

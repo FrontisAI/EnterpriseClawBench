@@ -3,6 +3,11 @@
 This module runs construction-produced `eval_tasks.jsonl` rows in open-sandbox
 and writes an evaluation-compatible run directory.
 
+This module is optional for public reproduction. It depends on an installed
+`sandbox_sdk` and a compatible open-sandbox service. If those are unavailable,
+run the tasks with any agent runner and write the same run-directory protocol
+shown below; the `evaluation/` module does not depend on this wrapper.
+
 Expected output protocol:
 
 ```text
@@ -17,7 +22,7 @@ run_dir/<task_id>/
   artifacts/
 ```
 
-Example:
+Internal/open-sandbox example:
 
 ```bash
 PYTHONPATH=/path/to/EnterpriseClawBench \

@@ -1,0 +1,13 @@
+员工发来一张图片，说要"学习一下这个图片里图标的风格、造型等等，微3D"。图片附件在 media.jpg，麻烦看一下这张图，分析里面图标的风格特点、造型、光影、配色等微3D相关的设计元素。
+
+## 输入文件
+- media.jpg
+
+## Runtime contract
+- You are running inside an open-sandbox workspace.
+- Input files for this task are under `/workspace/inputs/fb-000000000000000000_i0004`.
+- Final deliverable files for this task must be written under `/workspace/outputs/fb-000000000000000000_i0004`.
+- Use ASCII file names for files you create.
+- In your final reply, briefly summarize the work and list generated file paths.
+- Uploaded input files:
+  - `/workspace/inputs/fb-000000000000000000_i0004/media.jpg`

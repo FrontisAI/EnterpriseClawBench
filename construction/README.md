@@ -18,8 +18,9 @@ in-memory state from earlier stages.
 - Communicate between stages only through files under `run_dir`.
 - Read raw sessions in place from `input.raw_session_dir`; do not copy whole
   raw session directories as a pipeline stage.
-- Keep raw-session protocol handling minimal: history/messages, user-uploaded
-  inputs, expected outputs, and shallow preflight checks only.
+- Keep raw-session protocol handling minimal: required `history.jsonl`,
+  optional `messages.json`, user-uploaded inputs, expected outputs, and shallow
+  preflight checks only.
 - Public smoke and reproduction runs use exactly one bundled raw session:
   `../raw_session_example/000000000000000000` when commands are run from
   `construction/`.
@@ -30,7 +31,7 @@ in-memory state from earlier stages.
 | Stage | Main input | Main output | Notes |
 |---|---|---|---|
 | `00_inventory` | raw session dir | `session_inventory.jsonl` | Records available source sessions. |
-| `01_extract_turns` | raw session dirs (`history.jsonl` / `messages.json`) | `turn_units.jsonl`, `tool_steps.jsonl` | Reuses proven turn extraction logic after adapting session logs to trace records. |
+| `01_extract_turns` | raw session dirs (`history.jsonl`, optional `messages.json`) | `turn_units.jsonl`, `tool_steps.jsonl` | Reuses proven turn extraction logic after adapting session logs to trace records. |
 | `02_segment_instances` | turn units | `task_instances.jsonl` | Reuses proven boundary segmentation. Formal runs use LLM boundary resolution; offline smoke may disable LLM. |
 | `03_mechanical_checks` | task instances | `mechanical_gate_report.json` | Runs local length, fixture, redaction, and network gates from `construction_core`. |
 | `04_mechanical_join` | mechanical work outputs | `mechanical_usable.jsonl` | First intersection of mechanical conditions. |
@@ -57,6 +58,21 @@ cd /path/to/EnterpriseClawBench/construction
 export DMX_API_KEY='...'
 python -m enterprise_clawbench_construction.cli run \
   --config configs/construction_default.yaml
+```
+
+For the public release session, use:
+
+```bash
+python -m enterprise_clawbench_construction.cli run \
+  --config configs/public_session_full.yaml \
+  --force
+```
+
+This starts from `../raw_session_example/000000000000000000` and writes:
+
+```text
+../construction_runs/public_session_full_000000000000000000/13_pack_writer/enterprise_clawbench_public_session/
+../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl
 ```
 
 Run one stage again:

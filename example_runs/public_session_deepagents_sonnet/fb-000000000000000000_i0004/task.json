@@ -1,0 +1,144 @@
+{
+  "task_id": "fb-000000000000000000_i0004",
+  "instance_id": "000000000000000000_i0004",
+  "source_session_id": "000000000000000000",
+  "business_task": null,
+  "big_class": "product_project_delivery",
+  "subclass_id": "product_project_delivery__project_product_plan",
+  "subclass_name": "project product plan",
+  "agent_prompt": "员工发来一张图片，说要\"学习一下这个图片里图标的风格、造型等等，微3D\"。图片附件在 media.jpg，麻烦看一下这张图，分析里面图标的风格特点、造型、光影、配色等微3D相关的设计元素。\n\n## 输入文件\n- media.jpg",
+  "urls": [],
+  "input_fixture_paths": [
+    "inputs/media.jpg"
+  ],
+  "fixtures": [
+    {
+      "id": "input_001",
+      "role": "input",
+      "type": "image",
+      "source_path": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session/0002_fb-000000000000000000_i0004/fixtures/media.jpg",
+      "target_path": "inputs/media.jpg",
+      "agent_visible_path": "media.jpg",
+      "local_source_path": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session/0002_fb-000000000000000000_i0004/fixtures/media.jpg",
+      "file_name": "media.jpg",
+      "bytes": 528293,
+      "resolution": "task_pack_file"
+    }
+  ],
+  "evaluation": {
+    "rule_based": [
+      {
+        "kind": "min_length",
+        "chars": 50
+      },
+      {
+        "kind": "no_error_traceback"
+      },
+      {
+        "kind": "no_unresolved_placeholder"
+      }
+    ]
+  },
+  "semantic_rubric": {
+    "id": "semantic_rubric",
+    "scale": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "aggregation": "weighted_mean",
+    "dimensions": [
+      {
+        "id": "grounded_accuracy",
+        "name": "Grounded accuracy",
+        "description": "Whether the answer or artifact is faithful to the task prompt and input materials, without unsupported fabrication.",
+        "weight": 0.3,
+        "judge_guidance": [
+          "回答应忠实于图片中实际可见的图标内容，描述的风格特征（如整体造型、色彩倾向、光影方向等）应与微3D图标的视觉呈现相符，不应凭空捏造图片中不存在的元素或风格。",
+          "回答应准确识别并阐述微3D（Micro 3D / 2.5D）风格的核心特征，包括但不限于：轻微立体感与厚度感、柔和的高光与阴影处理、圆润的几何造型、介于扁平与全3D之间的视觉层次等，体现对该设计风格的专业理解。",
+          "光影分析应具体说明图标的高光位置（如左上角光源）、阴影方向与柔和程度、渐变方式（如内发光、外阴影、表面渐变），以及这些光影元素如何共同营造出微3D的立体质感。",
+          "配色分析应涵盖图标的主色调、辅助色、渐变色的使用规律，以及色彩饱和度与明度的搭配特点，说明配色如何配合造型强化微3D的视觉效果。",
+          "造型分析应描述图标的轮廓形状（如圆角矩形、圆形等底板形态）、图形元素的几何化程度、厚度/挤出感的表现方式，以及整体比例与细节精简程度。",
+          "回答应具备实际设计参考价值，能够为设计师提供可操作的风格学习要点，例如总结出该风格的关键设计手法或可复用的视觉规律，而非仅停留于泛泛的风格描述。",
+          "表达应条理清晰，建议按维度（造型、光影、配色、材质/质感等）分类阐述，避免将所有特征混杂在一段文字中，便于设计师快速提取关键信息。",
+          "分析深度应超越表面描述，能够解释各设计元素背后的视觉逻辑（例如为何使用特定渐变方向、圆角大小对风格感知的影响等），体现对微3D设计语言的深层理解。"
+        ]
+      },
+      {
+        "id": "task_relevance",
+        "name": "Task relevance",
+        "description": "Whether the output directly addresses the user's requested business task and constraints.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "回答应忠实于图片中实际可见的图标内容，描述的风格特征（如整体造型、色彩倾向、光影方向等）应与微3D图标的视觉呈现相符，不应凭空捏造图片中不存在的元素或风格。",
+          "回答应准确识别并阐述微3D（Micro 3D / 2.5D）风格的核心特征，包括但不限于：轻微立体感与厚度感、柔和的高光与阴影处理、圆润的几何造型、介于扁平与全3D之间的视觉层次等，体现对该设计风格的专业理解。",
+          "光影分析应具体说明图标的高光位置（如左上角光源）、阴影方向与柔和程度、渐变方式（如内发光、外阴影、表面渐变），以及这些光影元素如何共同营造出微3D的立体质感。",
+          "配色分析应涵盖图标的主色调、辅助色、渐变色的使用规律，以及色彩饱和度与明度的搭配特点，说明配色如何配合造型强化微3D的视觉效果。",
+          "造型分析应描述图标的轮廓形状（如圆角矩形、圆形等底板形态）、图形元素的几何化程度、厚度/挤出感的表现方式，以及整体比例与细节精简程度。",
+          "回答应具备实际设计参考价值，能够为设计师提供可操作的风格学习要点，例如总结出该风格的关键设计手法或可复用的视觉规律，而非仅停留于泛泛的风格描述。",
+          "表达应条理清晰，建议按维度（造型、光影、配色、材质/质感等）分类阐述，避免将所有特征混杂在一段文字中，便于设计师快速提取关键信息。",
+          "分析深度应超越表面描述，能够解释各设计元素背后的视觉逻辑（例如为何使用特定渐变方向、圆角大小对风格感知的影响等），体现对微3D设计语言的深层理解。"
+        ]
+      },
+      {
+        "id": "substantive_depth",
+        "name": "Substantive depth",
+        "description": "Whether the output covers the important details, reasoning, tradeoffs, and required content for the task.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "回答应忠实于图片中实际可见的图标内容，描述的风格特征（如整体造型、色彩倾向、光影方向等）应与微3D图标的视觉呈现相符，不应凭空捏造图片中不存在的元素或风格。",
+          "回答应准确识别并阐述微3D（Micro 3D / 2.5D）风格的核心特征，包括但不限于：轻微立体感与厚度感、柔和的高光与阴影处理、圆润的几何造型、介于扁平与全3D之间的视觉层次等，体现对该设计风格的专业理解。",
+          "光影分析应具体说明图标的高光位置（如左上角光源）、阴影方向与柔和程度、渐变方式（如内发光、外阴影、表面渐变），以及这些光影元素如何共同营造出微3D的立体质感。",
+          "配色分析应涵盖图标的主色调、辅助色、渐变色的使用规律，以及色彩饱和度与明度的搭配特点，说明配色如何配合造型强化微3D的视觉效果。",
+          "造型分析应描述图标的轮廓形状（如圆角矩形、圆形等底板形态）、图形元素的几何化程度、厚度/挤出感的表现方式，以及整体比例与细节精简程度。",
+          "回答应具备实际设计参考价值，能够为设计师提供可操作的风格学习要点，例如总结出该风格的关键设计手法或可复用的视觉规律，而非仅停留于泛泛的风格描述。",
+          "表达应条理清晰，建议按维度（造型、光影、配色、材质/质感等）分类阐述，避免将所有特征混杂在一段文字中，便于设计师快速提取关键信息。",
+          "分析深度应超越表面描述，能够解释各设计元素背后的视觉逻辑（例如为何使用特定渐变方向、圆角大小对风格感知的影响等），体现对微3D设计语言的深层理解。"
+        ]
+      },
+      {
+        "id": "practical_utility",
+        "name": "Practical utility",
+        "description": "Whether the output is usable for the intended workplace scenario, decision, document, analysis, or deliverable.",
+        "weight": 0.2,
+        "judge_guidance": [
+          "回答应忠实于图片中实际可见的图标内容，描述的风格特征（如整体造型、色彩倾向、光影方向等）应与微3D图标的视觉呈现相符，不应凭空捏造图片中不存在的元素或风格。",
+          "回答应准确识别并阐述微3D（Micro 3D / 2.5D）风格的核心特征，包括但不限于：轻微立体感与厚度感、柔和的高光与阴影处理、圆润的几何造型、介于扁平与全3D之间的视觉层次等，体现对该设计风格的专业理解。",
+          "光影分析应具体说明图标的高光位置（如左上角光源）、阴影方向与柔和程度、渐变方式（如内发光、外阴影、表面渐变），以及这些光影元素如何共同营造出微3D的立体质感。",
+          "配色分析应涵盖图标的主色调、辅助色、渐变色的使用规律，以及色彩饱和度与明度的搭配特点，说明配色如何配合造型强化微3D的视觉效果。",
+          "造型分析应描述图标的轮廓形状（如圆角矩形、圆形等底板形态）、图形元素的几何化程度、厚度/挤出感的表现方式，以及整体比例与细节精简程度。",
+          "回答应具备实际设计参考价值，能够为设计师提供可操作的风格学习要点，例如总结出该风格的关键设计手法或可复用的视觉规律，而非仅停留于泛泛的风格描述。",
+          "表达应条理清晰，建议按维度（造型、光影、配色、材质/质感等）分类阐述，避免将所有特征混杂在一段文字中，便于设计师快速提取关键信息。",
+          "分析深度应超越表面描述，能够解释各设计元素背后的视觉逻辑（例如为何使用特定渐变方向、圆角大小对风格感知的影响等），体现对微3D设计语言的深层理解。"
+        ]
+      },
+      {
+        "id": "communication_quality",
+        "name": "Communication quality",
+        "description": "Whether the output is clearly organized, readable, and appropriate for the requested communication format.",
+        "weight": 0.1,
+        "judge_guidance": [
+          "回答应忠实于图片中实际可见的图标内容，描述的风格特征（如整体造型、色彩倾向、光影方向等）应与微3D图标的视觉呈现相符，不应凭空捏造图片中不存在的元素或风格。",
+          "回答应准确识别并阐述微3D（Micro 3D / 2.5D）风格的核心特征，包括但不限于：轻微立体感与厚度感、柔和的高光与阴影处理、圆润的几何造型、介于扁平与全3D之间的视觉层次等，体现对该设计风格的专业理解。",
+          "光影分析应具体说明图标的高光位置（如左上角光源）、阴影方向与柔和程度、渐变方式（如内发光、外阴影、表面渐变），以及这些光影元素如何共同营造出微3D的立体质感。",
+          "配色分析应涵盖图标的主色调、辅助色、渐变色的使用规律，以及色彩饱和度与明度的搭配特点，说明配色如何配合造型强化微3D的视觉效果。",
+          "造型分析应描述图标的轮廓形状（如圆角矩形、圆形等底板形态）、图形元素的几何化程度、厚度/挤出感的表现方式，以及整体比例与细节精简程度。",
+          "回答应具备实际设计参考价值，能够为设计师提供可操作的风格学习要点，例如总结出该风格的关键设计手法或可复用的视觉规律，而非仅停留于泛泛的风格描述。",
+          "表达应条理清晰，建议按维度（造型、光影、配色、材质/质感等）分类阐述，避免将所有特征混杂在一段文字中，便于设计师快速提取关键信息。",
+          "分析深度应超越表面描述，能够解释各设计元素背后的视觉逻辑（例如为何使用特定渐变方向、圆角大小对风格感知的影响等），体现对微3D设计语言的深层理解。"
+        ]
+      }
+    ]
+  },
+  "runtime_contract": {
+    "requires_file_output": false,
+    "input_mount": "inputs",
+    "output_mount": "outputs",
+    "filename_policy": "ascii_required"
+  },
+  "task_pack": {
+    "source": "kept_task_pack_dir",
+    "task_dir": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session/0002_fb-000000000000000000_i0004",
+    "pack_dir": "<constructed_public_session_run>/13_pack_writer/enterprise_clawbench_public_session"
+  },
+  "_fixture_source": "task_pack_dir"
+}

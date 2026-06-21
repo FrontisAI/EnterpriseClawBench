@@ -1,0 +1,12 @@
+{
+  "source": "example_runs/public_session_deepagents_sonnet/fb-000000000000000000_i0003/history.jsonl",
+  "usage_entry_count": 0,
+  "totals": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "total_tokens": 0
+  },
+  "entries": []
+}

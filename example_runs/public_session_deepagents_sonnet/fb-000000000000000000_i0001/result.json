@@ -1,0 +1,111 @@
+{
+  "task_id": "fb-000000000000000000_i0001",
+  "status": "completed",
+  "agent": "deepagents",
+  "model": "claude-sonnet-4-6",
+  "run_dir": "example_runs/public_session_deepagents_sonnet/fb-000000000000000000_i0001",
+  "started_at": "2026-06-21T15:00:08+0800",
+  "source_session_id": "000000000000000000",
+  "fixtures": {
+    "upload_count": 0,
+    "missing": []
+  },
+  "upload": {
+    "file_count": 0,
+    "records": [],
+    "sandbox_id": null
+  },
+  "chat_extra_fields": {},
+  "run": {
+    "text": "已完成。以下是产物说明：\n---\n## 交付产物\n**文件路径：** `/workspace/outputs/fb-000000000000000000_i0001/office_floorplan.html`\n---\n## 平面图内容说明\n| 要素 | 规格 / 说明 |\n|------|------------|\n| **总尺寸** | 13650 × 8300mm，比例 1:50 |\n| **西侧整面采光窗** | 左墙全高覆盖，蓝色标注，带竖向分格线 |\n| **大会议室（西南角）** | 4550 × 2930mm，含椭圆会议桌 + 12 把椅子，标注尺寸 |\n| **小会议室（东北角）** | 2500 × 2650mm，含矩形会议桌 + 8 把椅子，标注尺寸 |\n| **入户门（东墙上方）** | 距小会议室 1900mm（标注橙色），门宽 900mm，带弧形开启示意 |\n| **开放办公工位** | 共 **30 个**，1200 × 600mm/个，分 A/B/C 三组：A组（1-12，背靠背双列）、B组（13-24，背靠背双列）、C组（25-30，单列），每组附椅子示意 |\n| **主走道** | 两条水平主走道净宽 1200mm，东侧入口走廊约 1170mm |\n| **动线箭头** | 橙色虚线箭头标示从入户门 → 中央走廊 → 工位区的行进路径 |\n| **指北针** | 右下角标注 N/S/E/W 方向 |\n| **比例尺** | 底部 0-1500-3000mm 标尺 |\n| **图例** | 底部含会议室、工位、走廊、采光窗、动线五项图例说明 |",
+    "exit_code": 0,
+    "error": "",
+    "model": "claude-sonnet-4-6",
+    "session_id": "64470615-d9fe-41fe-9386-6b39225ec447",
+    "turn_id": "turn_3dc601eb0828",
+    "source": "deepagents",
+    "elapsed_sec": 306.6903643608093,
+    "usage": {
+      "source": "sdk_reply.messages",
+      "usage_entry_count": 1,
+      "totals": {
+        "cache_creation_input_tokens": 0,
+        "total_tokens": 173248,
+        "input_tokens": 151003,
+        "output_tokens": 22245,
+        "cache_read_input_tokens": 0
+      },
+      "entries": [
+        {
+          "message_index": 12,
+          "role": "assistant",
+          "model": "claude-sonnet-4-6",
+          "normalized": {
+            "input_tokens": 151003,
+            "output_tokens": 22245,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "total_tokens": 173248
+          }
+        }
+      ]
+    }
+  },
+  "download": {
+    "remote_root": "/workspace/outputs/fb-000000000000000000_i0001",
+    "local_root": "example_runs/public_session_deepagents_sonnet/fb-000000000000000000_i0001/artifacts",
+    "list_error": null,
+    "listed_count": 2,
+    "file_count": 1,
+    "total_bytes": 51079,
+    "files": [
+      {
+        "path": "office_floorplan.html",
+        "remote_path": "/workspace/outputs/fb-000000000000000000_i0001/office_floorplan.html",
+        "bytes": 51079
+      }
+    ],
+    "errors": [],
+    "error_count": 0
+  },
+  "history": {
+    "attempted": true,
+    "status": "completed",
+    "remote_path": "/workspace/.chat/deepagents/history.jsonl",
+    "path": "example_runs/public_session_deepagents_sonnet/fb-000000000000000000_i0001/history.jsonl",
+    "bytes": 63635
+  },
+  "usage": {
+    "source": "sdk_reply.messages",
+    "usage_entry_count": 1,
+    "totals": {
+      "cache_creation_input_tokens": 0,
+      "total_tokens": 173248,
+      "input_tokens": 151003,
+      "output_tokens": 22245,
+      "cache_read_input_tokens": 0
+    },
+    "entries": [
+      {
+        "message_index": 12,
+        "role": "assistant",
+        "model": "claude-sonnet-4-6",
+        "normalized": {
+          "input_tokens": 151003,
+          "output_tokens": 22245,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "total_tokens": 173248
+        }
+      }
+    ]
+  },
+  "elapsed_sec": 309.4243323802948,
+  "cleanup": {
+    "sandbox_id": "64470615-d9fe-41fe-9386-6b39225ec447",
+    "kill_attempted": true,
+    "kill_result": true,
+    "kill_error": null,
+    "close_error": null
+  }
+}
