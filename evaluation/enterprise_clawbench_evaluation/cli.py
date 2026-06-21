@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .judge import judge_case
-from .io_utils import write_json, write_jsonl
+from .io_utils import read_json, write_json, write_jsonl
 from .report import write_summary
 from .run_protocol import iter_case_dirs, load_tasks, task_for_case, validate_run
 
@@ -25,8 +25,8 @@ def main() -> int:
     judge.add_argument("--out-dir", required=True)
     judge.add_argument("--base-url", default="https://www.dmxapi.cn/v1")
     judge.add_argument("--api-key-env", default="DMX_API_KEY")
-    judge.add_argument("--text-judge-model", default="sonnet-4.6")
-    judge.add_argument("--visual-judge-model", default="sonnet-4.6")
+    judge.add_argument("--text-judge-model", default="claude-sonnet-4-6")
+    judge.add_argument("--visual-judge-model", default="claude-sonnet-4-6")
     judge.add_argument("--text-judge-name", default="semantic_sonnet_text_judge")
     judge.add_argument("--visual-judge-name", default="semantic_sonnet_visual_judge")
     judge.add_argument("--max-output-files", type=int, default=1000)
@@ -37,6 +37,7 @@ def main() -> int:
     judge.add_argument("--timeout", type=float, default=240.0)
     judge.add_argument("--playwright-browsers-path", default=None)
     judge.add_argument("--no-text-judge", action="store_true", help="skip audit text judge")
+    judge.add_argument("--force", action="store_true", help="rerun judge even if a case already has enterprise_clawbench_judge_result.json")
     judge.set_defaults(func=cmd_judge_run)
 
     args = parser.parse_args()
@@ -64,7 +65,13 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
         if task is None:
             skipped.append({"case_dir": str(case_dir), "reason": "task_not_found"})
             continue
-        result = judge_case(task, case_dir, args)
+        existing = case_dir / "enterprise_clawbench_judge_result.json"
+        if existing.exists() and not args.force:
+            result = read_json(existing)
+            result["judge_status"] = "skipped_existing"
+        else:
+            result = judge_case(task, case_dir, args)
+            result["judge_status"] = "completed"
         rows.append(result)
 
     write_jsonl(out_dir / "judge_results.jsonl", rows)

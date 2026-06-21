@@ -1,10 +1,10 @@
 # Full public reproduction config for the single releasable raw session.
 
 run:
-  run_dir: ../construction_runs/public_session_full_000000000000000000
+  run_dir: construction_runs/public_session_full_000000000000000000
 
 input:
-  raw_session_dir: ../raw_session_example
+  raw_session_dir: raw_session_example
   session_ids:
     - "000000000000000000"
 

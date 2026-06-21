@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any, Callable
 
+from ..config import run_dir
+from ..manifest import now_iso
 from .stage_00_inventory import stage_00_inventory
 from .stage_01_extract_turns import stage_01_extract_turns
 from .stage_02_segment_instances import stage_02_segment_instances
@@ -65,6 +69,38 @@ def run_stage(stage: str, cfg: dict[str, Any], *, force: bool = False) -> dict[s
     return STAGE_FUNCS[stage](cfg, force=force)
 
 
+def stage_manifest_path(cfg: dict[str, Any], stage: str) -> Path:
+    return run_dir(cfg) / stage / "_stage_manifest.json"
+
+
+def stage_completed(cfg: dict[str, Any], stage: str) -> bool:
+    path = stage_manifest_path(cfg, stage)
+    if not path.exists():
+        return False
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("status") == "completed"
+    except Exception:
+        return False
+
+
+def skipped_completed_stage(cfg: dict[str, Any], stage: str) -> dict[str, Any]:
+    path = stage_manifest_path(cfg, stage)
+    previous = {}
+    if path.exists():
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            previous = {}
+    return {
+        "stage": stage,
+        "status": "skipped_completed",
+        "skipped_at": now_iso(),
+        "manifest_path": str(path),
+        "previous_completed_at": previous.get("completed_at"),
+        "summary": previous.get("summary") or {},
+    }
+
+
 def run_all(
     cfg: dict[str, Any],
     *,
@@ -78,8 +114,24 @@ def run_all(
     if to_stage:
         stages = stages[: stages.index(to_stage) + 1]
     results = []
-    for stage in stages:
-        results.append(run_stage(stage, cfg, force=force))
+    if force:
+        for stage in stages:
+            results.append(run_stage(stage, cfg, force=True))
+        return results
+
+    first_incomplete = None
+    for index, stage in enumerate(stages):
+        if not stage_completed(cfg, stage):
+            first_incomplete = index
+            break
+        results.append(skipped_completed_stage(cfg, stage))
+    if first_incomplete is None:
+        return results
+
+    for offset, stage in enumerate(stages[first_incomplete:]):
+        # Once a gap is found, downstream manifests may be stale. Rerun them
+        # even if they exist so the resumed chain is internally consistent.
+        results.append(run_stage(stage, cfg, force=offset > 0))
     return results
 
 

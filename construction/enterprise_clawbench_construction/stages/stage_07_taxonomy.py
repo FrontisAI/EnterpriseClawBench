@@ -70,7 +70,13 @@ def stage_07_taxonomy(cfg: dict[str, Any], *, force: bool = False) -> dict[str, 
             if not assignment:
                 continue
             big_class = assignment.get("big_class")
-            out = {**row, "big_class": big_class, "taxonomy_assignment": assignment}
+            out = {
+                **row,
+                "big_class": big_class,
+                "role_class": big_class,
+                "role_definition": assignment.get("role_definition"),
+                "taxonomy_assignment": assignment,
+            }
             dist[str(big_class)] += 1
             out_rows.append(out)
         out_path = rec.stage_dir / "taxonomy_assigned.jsonl"

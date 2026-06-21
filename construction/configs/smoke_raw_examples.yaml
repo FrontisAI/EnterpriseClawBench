@@ -6,7 +6,7 @@ run:
   run_dir: /tmp/enterprise_clawbench_construction_raw_example_smoke
 
 input:
-  raw_session_dir: ../raw_session_example
+  raw_session_dir: raw_session_example
   session_ids:
     - "000000000000000000"
 

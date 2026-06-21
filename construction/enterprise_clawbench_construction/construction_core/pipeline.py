@@ -1346,7 +1346,12 @@ def build_big_class_prompt(row: dict[str, Any]) -> str:
     }
     return f"""你要把 self-contained 企业 Agent benchmark 题目归入一个主大类。
 
-只能根据用户真实业务意图分类，不要根据输出文件格式分类。
+分类原则：
+1. 大类表示真实公司中最自然负责该任务的岗位/职能，不是任务表面形态。
+2. 不要根据输出文件格式分类。例如 HTML/PPT 可能是产品交付、市场传播、销售赋能或前端工程，必须看业务目标。
+3. 不要根据输入文件格式分类。例如 Excel 可能是财务、HR、销售或产品项目任务。
+4. 若任务是个人娱乐、闲聊、不可复现、明显非企业工作，选择 out_of_scope_non_enterprise。
+5. 若多个岗位都合理，选最主要责任岗位，并在 secondary_classes 中列出次要岗位。
 
 可选大类：
 {classes}
@@ -1360,7 +1365,8 @@ def build_big_class_prompt(row: dict[str, Any]) -> str:
   "confidence": 0.82,
   "reason": "用户主要要求分析技术资料或完成系统工具相关任务。",
   "secondary_classes": [],
-  "is_ambiguous": false
+  "is_ambiguous": false,
+  "evidence_used": ["rewritten_prompt", "business_task"]
 }}
 """
 

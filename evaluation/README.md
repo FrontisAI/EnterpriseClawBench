@@ -26,3 +26,7 @@ Default evidence budget:
 --max-output-pages 6
 --max-output-text-chars 12000
 ```
+
+`judge-run` is resumable by default. It skips a case when the sandbox run case
+directory already contains `enterprise_clawbench_judge_result.json`; pass
+`--force` to recompute.

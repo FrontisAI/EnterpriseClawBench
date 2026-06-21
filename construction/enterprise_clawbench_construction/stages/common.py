@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from ..io_utils import safe_name, write_json
+from ..config import raw_session_dir
 from ..manifest import now_iso
 from ..session_protocol import local_input_candidates
 
@@ -95,10 +96,9 @@ def fixture_paths_for(row: dict[str, Any]) -> list[str]:
 
 def local_fixture_candidates(row: dict[str, Any], cfg: dict[str, Any], sandbox_path: str) -> list[Path]:
     source_session = source_session_id(row)
-    raw_session_dir = ((cfg.get("input") or {}).get("raw_session_dir") or "").strip()
-    if not source_session or not raw_session_dir or not sandbox_path:
+    if not source_session or not sandbox_path:
         return []
-    return local_input_candidates(Path(raw_session_dir) / source_session, sandbox_path)
+    return local_input_candidates(raw_session_dir(cfg) / source_session, sandbox_path)
 
 
 def resolved_fixture_files(row: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str, Any]]:

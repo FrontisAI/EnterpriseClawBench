@@ -39,10 +39,10 @@ def judge_case(task: dict[str, Any], case_dir: Path, args: argparse.Namespace) -
 
     text_result = None
     visual_result = None
-    if args.run_text_judge:
-        text_result = _run_text_judge(task, case_dir, files, args)
     if visual_required:
         visual_result = _run_visual_judge(task, case_dir, files, args)
+    elif args.run_text_judge:
+        text_result = _run_text_judge(task, case_dir, files, args)
 
     main = choose_main_score(
         visual_required=visual_required,
@@ -207,7 +207,8 @@ def _call_judge(prompt: str, image_urls: list[str], model: str, args: argparse.N
 
 
 def _parse_api_to_result(api: dict[str, Any], task: dict[str, Any], model: str, route: str, judge_dir: Path) -> dict[str, Any]:
-    parsed, error = _parse_answer(str(api.get("answer") or "")) if api.get("success") else ({}, str(api.get("error") or "api_failed"))
+    raw_answer = str(api.get("answer") or "")
+    parsed, error = _parse_answer(raw_answer) if api.get("success") else ({}, str(api.get("error") or "api_failed"))
     score_components = _score_components(parsed) if error is None else None
     semantic_score = None if score_components is None else score_components["semantic_score"]
     return {
@@ -220,6 +221,7 @@ def _parse_api_to_result(api: dict[str, Any], task: dict[str, Any], model: str, 
         "semantic_score": semantic_score,
         "formal_score": semantic_score,
         "parse_error": error,
+        "raw_answer": raw_answer,
         "judge_dir": str(judge_dir),
         "usage": _usage(api),
     }
@@ -229,7 +231,13 @@ def _parse_answer(raw: str) -> tuple[dict[str, Any], str | None]:
     try:
         obj = json.loads(_extract_json_object(raw))
     except Exception as exc:
-        return {}, f"{type(exc).__name__}: {exc}"
+        recovered = _recover_judge_object_from_invalid_json(raw)
+        if recovered is None:
+            return {}, f"{type(exc).__name__}: {exc}"
+        obj = recovered
+    else:
+        obj["parse_recovery_method"] = "strict_json"
+        obj["parse_warnings"] = []
     scores = obj.get("scores")
     if not isinstance(scores, dict):
         return obj, "scores_missing_or_not_object"
@@ -244,6 +252,76 @@ def _parse_answer(raw: str) -> tuple[dict[str, Any], str | None]:
         normalized[dim["id"]] = value
     obj["scores"] = normalized
     return obj, None
+
+
+def _recover_judge_object_from_invalid_json(raw: str) -> dict[str, Any] | None:
+    scores: dict[str, float] = {}
+    for dim in SEMANTIC_DIMENSIONS:
+        pattern = rf'"{re.escape(dim["id"])}"\s*:\s*([01](?:\.\d+)?)'
+        match = re.search(pattern, raw)
+        if not match:
+            return None
+        value = float(match.group(1))
+        if not 0.0 <= value <= 1.0:
+            return None
+        scores[dim["id"]] = value
+
+    comments: dict[str, str] = {}
+    warnings: list[str] = []
+    comments_block = _extract_named_object_body(raw, "comments") or raw
+    for dim in SEMANTIC_DIMENSIONS:
+        value = _extract_string_field(comments_block, dim["id"])
+        if value is None:
+            warnings.append(f"comment_missing:{dim['id']}")
+            continue
+        comments[dim["id"]] = value
+    summary = _extract_string_field(raw, "comment")
+    if summary is None:
+        summary = ""
+        warnings.append("comment_missing:summary")
+
+    method = "local_json_repair" if not warnings else "field_extract_fallback"
+    return {
+        "scores": scores,
+        "comments": comments,
+        "comment": summary,
+        "parse_recovery_method": method,
+        "parse_warnings": warnings,
+        "recovered_from_invalid_json": True,
+    }
+
+
+def _extract_named_object_body(raw: str, key: str) -> str | None:
+    pattern = re.compile(
+        rf'"{re.escape(key)}"\s*:\s*\{{(?P<body>[\s\S]*?)\}}\s*(?:,|\n\s*\}})',
+        re.MULTILINE,
+    )
+    match = pattern.search(raw)
+    return match.group("body") if match else None
+
+
+def _extract_string_field(raw: str, key: str) -> str | None:
+    pattern = re.compile(
+        rf'"{re.escape(key)}"\s*:\s*"(?P<value>[\s\S]*?)"\s*(?:,)?\s*(?=\n\s*(?:"[^"]+"\s*:|\}})|\s*$)',
+        re.MULTILINE,
+    )
+    matches = list(pattern.finditer(raw))
+    if not matches:
+        return None
+    value = matches[-1].group("value")
+    return _unescape_jsonish_string(value)
+
+
+def _unescape_jsonish_string(value: str) -> str:
+    return (
+        value
+        .replace(r"\/", "/")
+        .replace(r"\"", '"')
+        .replace(r"\n", "\n")
+        .replace(r"\t", "\t")
+        .replace(r"\r", "\r")
+        .replace(r"\\", "\\")
+    )
 
 
 def _score_components(parsed: dict[str, Any]) -> dict[str, Any]:

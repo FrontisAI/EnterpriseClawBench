@@ -3,11 +3,11 @@
 # pack contains all tasks that pass the configured automated stages.
 
 run:
-  run_dir: ../construction_runs/default_full
+  run_dir: construction_runs/default_full
 
 input:
   # Formal construction starts from raw session directories.
-  raw_session_dir: ../raw_session_example
+  raw_session_dir: raw_session_example
   session_ids:
 
 turn_extraction:

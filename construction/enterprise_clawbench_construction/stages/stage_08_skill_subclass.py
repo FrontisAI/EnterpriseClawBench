@@ -4,6 +4,7 @@ from collections import Counter
 from typing import Any
 
 from ..config import run_dir
+from ..construction_core.role_skill_taxonomy import classify_role_skill_subclass
 from ..io_utils import count_jsonl, read_jsonl, write_json, write_jsonl
 from ..manifest import StageRecorder
 
@@ -16,49 +17,29 @@ def stage_08_skill_subclass(cfg: dict[str, Any], *, force: bool = False) -> dict
         rows = []
         dist = Counter()
         for row in read_jsonl(src):
-            subclass = infer_skill_subclass(row)
-            out = {**row, **subclass}
+            subclass = classify_role_skill_subclass(row)
+            out = {**row, **_legacy_aliases(subclass), **subclass}
             rows.append(out)
-            dist[subclass["subclass_id"]] += 1
+            dist[subclass["skill_subclass"]] += 1
         out_path = rec.stage_dir / "subclass_assigned.jsonl"
         write_jsonl(out_path, rows)
-        summary = {"input": count_jsonl(src), "output": len(rows), "subclass_dist": dict(dist.most_common())}
+        summary = {
+            "input": count_jsonl(src),
+            "output": len(rows),
+            "classification_basis": "role-local skill-route similarity; subclasses group tasks solvable by a similar reusable skill bundle",
+            "subclass_dist": dict(dist.most_common()),
+        }
         write_json(rec.stage_dir / "summary.json", summary)
         rec.add_output(out_path)
         rec.add_output(rec.stage_dir / "summary.json")
         return rec.complete(summary)
 
 
-def infer_skill_subclass(row: dict[str, Any]) -> dict[str, str]:
-    big_class = str(row.get("big_class") or "uncertain_or_other")
-    prompt = str(row.get("benchmark_prompt") or row.get("agent_prompt") or row.get("business_task") or "")
-    route = _route_for_prompt(big_class, prompt)
-    leaf_slug = route.split("/", 1)[1] if "/" in route else route
+def _legacy_aliases(subclass: dict[str, Any]) -> dict[str, str]:
+    role_class = str(subclass.get("role_class") or "uncertain_or_other")
+    skill_subclass = str(subclass.get("skill_subclass") or "general_task")
     return {
-        "subclass_id": f"{big_class}__{leaf_slug}",
-        "subclass_name": leaf_slug.replace("_", " "),
-        "skill_route": route,
+        "subclass_id": f"{role_class}__{skill_subclass}",
+        "subclass_name": str(subclass.get("skill_subclass_name") or skill_subclass.replace("_", " ")),
+        "skill_route": str(subclass.get("skill_route_summary") or ""),
     }
-
-
-def _route_for_prompt(big_class: str, prompt: str) -> str:
-    text = prompt.lower()
-    if big_class == "engineering_it_systems":
-        if any(token in text for token in ("代码", "python", "脚本", "bug", "报错", "日志", "接口", "api")):
-            return "engineering_it_systems/code_debug_tooling"
-        return "engineering_it_systems/technical_analysis"
-    if big_class == "sales_bd_customer_success":
-        return "sales_bd_customer_success/customer_strategy"
-    if big_class == "marketing_brand_pr_content":
-        if any(token in text for token in ("html", "页面", "海报", "宣传", "公众号")):
-            return "marketing_brand_pr_content/web_content_campaign"
-        return "marketing_brand_pr_content/content_planning"
-    if big_class == "product_project_delivery":
-        return "product_project_delivery/project_product_plan"
-    if big_class == "executive_strategy_management":
-        return "executive_strategy_management/strategy_report"
-    if big_class == "hr_org_admin_training":
-        return "hr_org_admin_training/hr_admin_document"
-    if big_class == "finance_accounting_business_ops":
-        return "finance_accounting_business_ops/business_finance_analysis"
-    return "uncertain_or_other/general_task"

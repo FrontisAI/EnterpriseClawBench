@@ -1,0 +1,14 @@
+[project]
+name = "enterprise-clawbench-sandbox"
+version = "0.1.0"
+description = "Open-sandbox execution layer for EnterpriseClawBench task packs."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+enterprise-clawbench-sandbox = "sandbox.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = [".."]
+testpaths = ["tests"]
+

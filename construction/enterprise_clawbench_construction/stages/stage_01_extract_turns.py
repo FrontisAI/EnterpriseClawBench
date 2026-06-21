@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from ..config import require_api_key, run_dir
+from ..config import raw_session_dir, require_api_key, run_dir
 from ..io_utils import clean_dir, copy_file, count_jsonl, read_json, read_jsonl, safe_name, write_json, write_jsonl
 from ..construction_core import cleaning_pipeline, eval_task_enrichment, kept_task_pack, pipeline_script
 from ..manifest import StageRecorder, now_iso
@@ -26,7 +26,7 @@ from .common import (
 
 def stage_01_extract_turns(cfg: dict[str, Any], *, force: bool = False) -> dict[str, Any]:
     root = run_dir(cfg)
-    raw_dir = Path(str(cfg["input"].get("raw_session_dir") or "")).expanduser()
+    raw_dir = raw_session_dir(cfg)
     session_ids = cfg["input"].get("session_ids") or None
     with StageRecorder(root, "01_extract_turns", cfg, force=force) as rec:
         turns_path = rec.stage_dir / "turn_units.jsonl"

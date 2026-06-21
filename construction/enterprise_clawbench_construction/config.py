@@ -10,10 +10,10 @@ import yaml
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "run": {
-        "run_dir": "../construction_runs/default",
+        "run_dir": "construction_runs/default",
     },
     "input": {
-        "raw_session_dir": "../raw_session_example",
+        "raw_session_dir": "raw_session_example",
         "session_ids": None,
     },
     "turn_extraction": {
@@ -84,8 +84,23 @@ def load_config(path: Path) -> dict[str, Any]:
     return cfg
 
 
+def project_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def repo_path(value: str | Path) -> Path:
+    path = Path(os.path.expandvars(str(value))).expanduser()
+    if path.is_absolute():
+        return path.resolve()
+    return (project_root() / path).resolve()
+
+
 def run_dir(cfg: dict[str, Any]) -> Path:
-    return Path(os.path.expandvars(str(cfg["run"]["run_dir"]))).expanduser().resolve()
+    return repo_path(str(cfg["run"]["run_dir"]))
+
+
+def raw_session_dir(cfg: dict[str, Any]) -> Path:
+    return repo_path(str(cfg["input"].get("raw_session_dir") or "raw_session_example"))
 
 
 def require_api_key(cfg: dict[str, Any]) -> str:

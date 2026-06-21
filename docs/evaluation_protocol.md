@@ -115,8 +115,8 @@ python -m enterprise_clawbench_evaluation.cli judge-run \
   --run-dir /path/to/runs/demo_run \
   --out-dir /path/to/outputs/judge_demo \
   --base-url https://www.dmxapi.cn/ \
-  --text-judge-model sonnet-4.6 \
-  --visual-judge-model sonnet-4.6
+  --text-judge-model claude-sonnet-4-6 \
+  --visual-judge-model claude-sonnet-4-6
 ```
 
 Outputs:

@@ -5,9 +5,14 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from enterprise_clawbench_construction.evidence.multimodal_prepare import prepare_input_evidence
+from enterprise_clawbench_construction.io_utils import write_json
+from enterprise_clawbench_construction.construction_core.taxonomy import BIG_CLASS_DEFINITIONS
+from enterprise_clawbench_construction.construction_core.role_skill_taxonomy import ROLE_SKILL_SUBCLASSES
 from enterprise_clawbench_construction.stages import STAGE_ORDER
+from enterprise_clawbench_construction.stages import run_all
 from enterprise_clawbench_construction.stages.stage_08_skill_subclass import stage_08_skill_subclass
 from enterprise_clawbench_construction.stages.stage_10_rules import stage_10_rules
 from enterprise_clawbench_construction.stages.stage_11_semantic_rubric import stage_11_semantic_rubric
@@ -62,6 +67,25 @@ class ReleasePipelineContractTest(unittest.TestCase):
         self.assertIn("11_semantic_rubric", STAGE_ORDER)
         self.assertNotIn("09_rules_rubrics", STAGE_ORDER)
         self.assertLess(STAGE_ORDER.index("10_rules"), STAGE_ORDER.index("11_semantic_rubric"))
+
+    def test_run_all_resumes_from_first_incomplete_stage(self) -> None:
+        run_root = self.tmp / "resume_run"
+        cfg = {"run": {"run_dir": str(run_root)}, "input": {"raw_session_dir": str(self.tmp / "raw")}}
+        for stage in ("00_inventory", "01_extract_turns"):
+            write_json(run_root / stage / "_stage_manifest.json", {"stage": stage, "status": "completed", "summary": {"ok": True}})
+
+        calls: list[tuple[str, bool]] = []
+
+        def fake_run_stage(stage: str, cfg_arg: dict, *, force: bool = False) -> dict:
+            calls.append((stage, force))
+            write_json(run_root / stage / "_stage_manifest.json", {"stage": stage, "status": "completed"})
+            return {"stage": stage, "status": "completed", "force": force}
+
+        with patch("enterprise_clawbench_construction.stages.run_stage", side_effect=fake_run_stage):
+            results = run_all(cfg, to_stage="03_mechanical_checks")
+
+        self.assertEqual([row["status"] for row in results[:2]], ["skipped_completed", "skipped_completed"])
+        self.assertEqual(calls, [("02_segment_instances", False), ("03_mechanical_checks", True)])
 
     def test_rules_stage_does_not_write_semantic_rubric(self) -> None:
         write_jsonl(
@@ -137,6 +161,40 @@ class ReleasePipelineContractTest(unittest.TestCase):
         self.assertTrue(all(row.get("subclass_id") for row in rows))
         self.assertTrue(all(row.get("subclass_name") for row in rows))
         self.assertTrue(all(row.get("skill_route") for row in rows))
+
+    def test_big_class_taxonomy_is_enterprise_role_function_based(self) -> None:
+        self.assertIn("product_project_delivery", BIG_CLASS_DEFINITIONS)
+        self.assertIn("产品、项目、交付", BIG_CLASS_DEFINITIONS["product_project_delivery"])
+        self.assertIn("sales_bd_customer_success", BIG_CLASS_DEFINITIONS)
+        self.assertNotIn("document_knowledge_processing", BIG_CLASS_DEFINITIONS)
+        self.assertNotIn("digital_visual_presentation_delivery", BIG_CLASS_DEFINITIONS)
+
+    def test_skill_subclass_uses_source_role_skill_routes(self) -> None:
+        self.assertIn("product_project_delivery", ROLE_SKILL_SUBCLASSES)
+        self.assertIn("product__artifact_presentation_delivery", ROLE_SKILL_SUBCLASSES["product_project_delivery"])
+        write_jsonl(
+            self.tmp / "07_taxonomy" / "taxonomy_assigned.jsonl",
+            [
+                {
+                    "task_id": "fb-product",
+                    "instance_id": "product_i0001",
+                    "benchmark_prompt": "请根据产品方案生成一个HTML汇报页面，用于客户项目交付展示。",
+                    "big_class": "product_project_delivery",
+                    "taxonomy_assignment": {"confidence": 0.9, "evidence_used": ["prompt"]},
+                }
+            ],
+        )
+        stage_08_skill_subclass(self.cfg, force=True)
+        rows = [
+            json.loads(line)
+            for line in (self.tmp / "08_skill_subclass" / "subclass_assigned.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual(rows[0]["role_class"], "product_project_delivery")
+        self.assertEqual(rows[0]["skill_subclass"], "product__artifact_presentation_delivery")
+        self.assertEqual(rows[0]["skill_subclass_name"], "交付物/PPT/页面/可视化")
+        self.assertIn("artifact_generation", rows[0]["skill_route_summary"])
+        self.assertIn("交付物", rows[0]["subclass_definition"])
 
 
 if __name__ == "__main__":

@@ -2,10 +2,10 @@
 # API keys are supplied through the environment; this file must not contain secrets.
 
 run:
-  run_dir: ../construction_runs/three_session_real_from_session
+  run_dir: construction_runs/three_session_real_from_session
 
 input:
-  raw_session_dir: ../raw_session_example
+  raw_session_dir: raw_session_example
 
 turn_extraction:
   max_sessions: 3

@@ -2,10 +2,10 @@
 # This exercises LLM stages 05/06/07/09 and writes a usable pack directory.
 
 run:
-  run_dir: ../construction_runs/tiny_real_from_session
+  run_dir: construction_runs/tiny_real_from_session
 
 input:
-  raw_session_dir: ../raw_session_example
+  raw_session_dir: raw_session_example
 
 turn_extraction:
   max_sessions: 1
