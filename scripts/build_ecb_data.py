@@ -167,6 +167,14 @@ def load_leaderboard() -> tuple[dict[str, Any], dict[str, str]]:
         [
             (
                 "report_data",
+                REPORT_DATA / "merged" / "kept120_32combo_current" / "combo_summary.jsonl",
+            ),
+            (
+                "report_data",
+                REPORT_DATA / "merged" / "hard120_32combo_current" / "combo_summary.jsonl",
+            ),
+            (
+                "report_data",
                 REPORT_DATA / "report_inputs" / "kept120_32combo_current.html_data.json",
             ),
             (
@@ -201,6 +209,22 @@ def load_leaderboard() -> tuple[dict[str, Any], dict[str, str]]:
                 "combos": data.get("combos", []),
             }
         return data, {"leaderboard": tier, "leaderboard_path": str(path)}
+    if path.suffix == ".jsonl":
+        combos = []
+        with path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip():
+                    combos.append(json.loads(line))
+        return {
+            "meta": {
+                "generated_at": None,
+                "board_id": path.parent.name,
+                "source": "prepared aggregate leaderboard data",
+                "score_policy": "Strict failure-zero score from primary_fail0, matching the paper figures.",
+                "cost_policy": "RMB",
+            },
+            "combos": combos,
+        }, {"leaderboard": tier, "leaderboard_path": str(path)}
     raise RuntimeError(f"Unsupported leaderboard source: {path}")
 
 
@@ -270,6 +294,9 @@ def load_task_matrix() -> tuple[list[dict[str, str]], dict[str, str]]:
                             "primary_attr_fail0_avg": str(
                                 item.get("primary_attr_fail0", item.get("primary_avg", ""))
                             ),
+                            "primary_fail0_avg": str(
+                                item.get("primary_fail0", item.get("primary_attr_fail0", item.get("primary_avg", "")))
+                            ),
                             "primary_valid_avg": str(item.get("primary_avg", "")),
                             "score_std": str(score_spread),
                             "failed_n": str(item.get("failed", "")),
@@ -304,6 +331,27 @@ def load_task_matrix() -> tuple[list[dict[str, str]], dict[str, str]]:
     raise RuntimeError(f"Unsupported task matrix fallback: {path}")
 
 
+def load_class_summary() -> tuple[list[dict[str, Any]], dict[str, str]]:
+    tier, path = first_existing(
+        [
+            (
+                "report_data",
+                REPORT_DATA / "merged" / "kept120_32combo_current" / "class_summary.jsonl",
+            ),
+            (
+                "report_data",
+                REPORT_DATA / "merged" / "hard120_32combo_current" / "class_summary.jsonl",
+            ),
+        ]
+    )
+    rows = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows, {"class_summary": tier, "class_summary_path": str(path)}
+
+
 def load_figure_json(name: str) -> tuple[dict[str, Any], dict[str, str]]:
     tier, path = first_existing(
         [
@@ -319,6 +367,16 @@ def build_combo_rows(leaderboard: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for item in leaderboard.get("combos", []):
         score = to_float(
+            item.get("primary_fail0"),
+            to_float(item.get("primary_attr_fail0")),
+        )
+        if score is None:
+            score = to_float(
+                item.get("primary_failed0"),
+                to_float(item.get("primary_avg"), 0.0),
+            )
+        score = score or 0.0
+        attributable_score = to_float(
             item.get("primary_attr_fail0"),
             to_float(item.get("primary_failed0"), to_float(item.get("primary_avg"), 0.0)),
         ) or 0.0
@@ -356,6 +414,7 @@ def build_combo_rows(leaderboard: dict[str, Any]) -> list[dict[str, Any]]:
                 "failed": to_int(item.get("failed")),
                 "completionRate": completion,
                 "primaryScore": score,
+                "attributableScore": attributable_score,
                 "completedScore": completed_score,
                 "ruleAvg": to_float(item.get("rule_avg"), 0.0),
                 "visualAvg": to_float(item.get("visual_best_avg"), None),
@@ -405,6 +464,7 @@ def combo_columns(rows: list[dict[str, str]]) -> list[str]:
         "visual_required_combo_n",
         "visual_valid_combo_n",
         "primary_attr_fail0_avg",
+        "primary_fail0_avg",
         "primary_valid_avg",
         "score_std",
         "score_min",
@@ -416,16 +476,17 @@ def combo_columns(rows: list[dict[str, str]]) -> list[str]:
     return [key for key in rows[0].keys() if key not in known and "/" in key]
 
 
-def build_task_classes(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
+def build_task_classes(rows: list[dict[str, str]], class_summary_rows: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
         class_id = row.get("big_class", "unknown")
         grouped[class_id].append(row)
+    summary_by_class = {row.get("big_class"): row for row in class_summary_rows or []}
 
     combos = combo_columns(rows)
     result = []
     for class_id, class_rows in grouped.items():
-        avg_scores = [to_float(r.get("primary_attr_fail0_avg")) for r in class_rows]
+        avg_scores = [to_float(r.get("primary_fail0_avg"), to_float(r.get("primary_attr_fail0_avg"))) for r in class_rows]
         valid_scores = [x for x in avg_scores if x is not None]
         failed = sum(to_int(r.get("failed_n")) for r in class_rows)
         infra = sum(to_int(r.get("sandbox_infra_excluded_n")) for r in class_rows)
@@ -490,7 +551,10 @@ def build_task_classes(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
                 "id": class_id,
                 "label": class_label(class_id),
                 "taskCount": len(class_rows),
-                "primaryScore": sum(valid_scores) / len(valid_scores) if valid_scores else None,
+                "primaryScore": to_float(
+                    summary_by_class.get(class_id, {}).get("primary_fail0"),
+                    sum(valid_scores) / len(valid_scores) if valid_scores else None,
+                ),
                 "failedN": failed,
                 "sandboxExcludedN": infra,
                 "winner": combo_avgs[0][1] if combo_avgs else "",
@@ -510,7 +574,8 @@ def build_task_extremes(rows: list[dict[str, str]]) -> dict[str, list[dict[str, 
             "classLabel": class_label(row.get("big_class", "")),
             "subclassName": subclass_label(row.get("subclass_name", "")),
             "businessTask": "",
-            "primaryScore": to_float(row.get("primary_attr_fail0_avg")),
+            "primaryScore": to_float(row.get("primary_fail0_avg"), to_float(row.get("primary_attr_fail0_avg"))),
+            "attributableScore": to_float(row.get("primary_attr_fail0_avg")),
             "validScore": to_float(row.get("primary_valid_avg")),
             "scoreStd": to_float(row.get("score_std")),
             "failedN": to_int(row.get("failed_n")),
@@ -521,8 +586,19 @@ def build_task_extremes(rows: list[dict[str, str]]) -> dict[str, list[dict[str, 
             "worstScore": to_float(row.get("score_min")),
         }
 
-    with_scores = [row for row in rows if to_float(row.get("primary_attr_fail0_avg")) is not None]
-    hardest = sorted(with_scores, key=lambda row: to_float(row.get("primary_attr_fail0_avg"), 99.0) or 99.0)[:12]
+    with_scores = [
+        row
+        for row in rows
+        if to_float(row.get("primary_fail0_avg"), to_float(row.get("primary_attr_fail0_avg"))) is not None
+    ]
+    hardest = sorted(
+        with_scores,
+        key=lambda row: to_float(
+            row.get("primary_fail0_avg"),
+            to_float(row.get("primary_attr_fail0_avg"), 99.0),
+        )
+        or 99.0,
+    )[:12]
     highest_variance = sorted(with_scores, key=lambda row: to_float(row.get("score_std"), -1.0) or -1.0, reverse=True)[:12]
     return {
         "hardest": [compact(row) for row in hardest],
@@ -805,10 +881,11 @@ def build_summary(combos: list[dict[str, Any]], task_classes: list[dict[str, Any
 def main() -> None:
     leaderboard, leaderboard_source = load_leaderboard()
     task_rows, task_source = load_task_matrix()
+    class_summary_rows, class_summary_source = load_class_summary()
     extra_visuals, visual_sources = load_extra_visual_data()
 
     combos = build_combo_rows(leaderboard)
-    task_classes = build_task_classes(task_rows)
+    task_classes = build_task_classes(task_rows, class_summary_rows)
     cases = copy_case_assets()
     extra_visuals["dimensionProfile"]["comboOptions"] = build_combo_dimension_options(
         combos,
@@ -824,7 +901,9 @@ def main() -> None:
     meta.update(
         {
             "site_generated_at": datetime.now().isoformat(timespec="seconds"),
-            "source_tiers": public_source_tiers({**leaderboard_source, **task_source, **visual_sources}),
+            "source_tiers": public_source_tiers(
+                {**leaderboard_source, **task_source, **class_summary_source, **visual_sources}
+            ),
             "lookup_policy": [
                 "release_bundle: curated static assets bundled for the public leaderboard",
                 "normalized_metrics: prepared aggregate score, cost, and task tables",
@@ -844,7 +923,8 @@ def main() -> None:
         "harnessMetrics": build_harness_metrics(combos),
         **extra_visuals,
         "metricNotes": {
-            "primaryScore": "Primary attributable-failure-zero score: text tasks use Sonnet text judge; visual tasks use Sonnet visual judge; attributable agent failures score zero; sandbox infrastructure failures are excluded.",
+            "primaryScore": "Primary strict failure-zero score used in the paper figures: text tasks use Sonnet text judge; visual tasks use Sonnet visual judge; failed runs score zero.",
+            "attributableScore": "Diagnostic attributable-failure-zero score: attributable agent failures score zero; sandbox infrastructure failures are excluded.",
             "completedScore": "Average over completed judge-valid tasks.",
             "costRmb": "Agent run cost plus official primary judge costs in RMB.",
         },
