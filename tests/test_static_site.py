@@ -42,6 +42,15 @@ class StaticSiteContractTest(unittest.TestCase):
         self.assertGreaterEqual(len(data["dimensionProfile"]["comboOptions"]), 10)
         self.assertGreaterEqual(len(data["funnel"]["stages"]), 5)
 
+    def test_leaderboard_uses_32combo_deepseek_release_data(self):
+        data = load_data()
+        combos = {row["combo"] for row in data["combos"]}
+        self.assertEqual(data["summary"]["comboCount"], 32)
+        self.assertIn("32combo", data["meta"].get("board_id", ""))
+        self.assertIn("deepagents/deepseek-v4-pro", combos)
+        self.assertIn("hermes/deepseek-v4-pro", combos)
+        self.assertIn("openclaw/deepseek-v4-pro", combos)
+
     def test_page_contains_rich_visualization_sections(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for target in [
@@ -115,6 +124,8 @@ class StaticSiteContractTest(unittest.TestCase):
             "copied paper",
             "paper bundle",
             "paper-copied",
+            "outputs/report_data",
+            "raw_run:",
             "/hpc_data",
             "Top completion",
             "Best cost / completed",

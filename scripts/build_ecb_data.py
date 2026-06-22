@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Build the static EnterpriseClawBench leaderboard data bundle.
 
-Source lookup order is intentional:
-1. Paper-copied docs/bundle artifacts.
-2. Original frontis-bench outputs/report_data artifacts.
-3. Original frontis-bench outputs/matrix_runs artifacts.
+The public branch keeps the generated site self-contained. Maintainers can point
+this script at a prepared private result bundle through environment variables;
+the generated `ecb-data.js` stores only public source-tier labels, never local
+filesystem paths.
 """
 
 from __future__ import annotations
 
 import csv
 import json
+import os
 import shutil
 from collections import defaultdict
 from datetime import datetime
@@ -19,12 +20,11 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_FRONTIS = Path("/hpc_data/jczhong/frontis-bench")
+DEFAULT_FRONTIS = Path(os.environ.get("FRONTIS_BENCH_ROOT", ROOT / "private_result_bundle"))
 PAPER_DOCS = DEFAULT_FRONTIS / "docs"
 PAPER_BUNDLE = PAPER_DOCS / "emnlp_industry_outline_bundle"
 REPORT_DATA = DEFAULT_FRONTIS / "outputs" / "report_data"
-MATRIX_RUNS = DEFAULT_FRONTIS / "outputs" / "matrix_runs"
-PAPER_FIGURES = Path("/hpc_data/jczhong/FrontisBench/assets/figures")
+PAPER_FIGURES = Path(os.environ.get("ENTERPRISE_CLAWBENCH_FIGURES", ROOT / "paper_figures"))
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -46,9 +46,8 @@ def first_existing(candidates: list[tuple[str, Path]]) -> tuple[str, Path]:
 
 def public_source_tiers(source_tiers: dict[str, str]) -> dict[str, str]:
     labels = {
-        "paper_copied": "release_bundle",
-        "report_data": "normalized_report_data",
-        "raw_run": "raw_run_evidence",
+        "release_bundle": "release_bundle",
+        "report_data": "normalized_metrics",
     }
     return {
         key: labels.get(value, value)
@@ -167,20 +166,24 @@ def load_leaderboard() -> tuple[dict[str, Any], dict[str, str]]:
     tier, path = first_existing(
         [
             (
-                "paper_copied",
-                PAPER_DOCS / "nonstateful_hard120_29combo_leaderboard_scatter.summary.json",
+                "report_data",
+                REPORT_DATA / "report_inputs" / "kept120_32combo_current.html_data.json",
             ),
             (
-                "paper_copied",
-                PAPER_BUNDLE / "nonstateful_hard120_29combo_leaderboard_scatter.summary.json",
+                "report_data",
+                REPORT_DATA / "report_inputs" / "hard120_32combo_current.html_data.json",
             ),
             (
                 "report_data",
                 REPORT_DATA / "report_inputs" / "hard120_29combo_current.html_data.json",
             ),
             (
-                "raw_run",
-                MATRIX_RUNS / "nonstateful_hard120_29combo_20260601" / "matrix_run_status_summary.json",
+                "release_bundle",
+                PAPER_DOCS / "nonstateful_hard120_29combo_leaderboard_scatter.summary.json",
+            ),
+            (
+                "release_bundle",
+                PAPER_BUNDLE / "nonstateful_hard120_29combo_leaderboard_scatter.summary.json",
             ),
         ]
     )
@@ -205,20 +208,24 @@ def load_task_matrix() -> tuple[list[dict[str, str]], dict[str, str]]:
     tier, path = first_existing(
         [
             (
-                "paper_copied",
+                "report_data",
+                REPORT_DATA / "merged" / "kept120_32combo_current" / "task_summary.jsonl",
+            ),
+            (
+                "report_data",
+                REPORT_DATA / "merged" / "hard120_32combo_current" / "task_summary.jsonl",
+            ),
+            (
+                "release_bundle",
                 PAPER_DOCS / "nonstateful_hard120_29combo_task_score_matrix_20260603.csv",
             ),
             (
-                "paper_copied",
+                "release_bundle",
                 PAPER_BUNDLE / "nonstateful_hard120_29combo_task_score_matrix_20260603.csv",
             ),
             (
                 "report_data",
                 REPORT_DATA / "reports" / "hard120_29combo_category_artifact_analysis.data.json",
-            ),
-            (
-                "raw_run",
-                MATRIX_RUNS / "nonstateful_hard120_29combo_20260601" / "eval_tasks.from_task_pack.jsonl",
             ),
         ]
     )
@@ -249,6 +256,32 @@ def load_task_matrix() -> tuple[list[dict[str, str]], dict[str, str]]:
                 if not line.strip():
                     continue
                 item = json.loads(line)
+                if "primary_attr_fail0" in item or "primary_avg" in item:
+                    score_spread = item.get("score_spread", item.get("score_range", ""))
+                    rows.append(
+                        {
+                            "task_id": item.get("task_id", ""),
+                            "instance_id": item.get("instance_id", ""),
+                            "big_class": item.get("big_class", "unknown"),
+                            "subclass_id": item.get("subclass_id", ""),
+                            "subclass_name": item.get("subclass_name", ""),
+                            "business_task": item.get("business_task", ""),
+                            "fixture_count": str(item.get("fixture_count", "")),
+                            "primary_attr_fail0_avg": str(
+                                item.get("primary_attr_fail0", item.get("primary_avg", ""))
+                            ),
+                            "primary_valid_avg": str(item.get("primary_avg", "")),
+                            "score_std": str(score_spread),
+                            "failed_n": str(item.get("failed", "")),
+                            "sandbox_infra_excluded_n": str(item.get("sandbox_failure_excluded_n", "")),
+                            "score_max_combo": item.get("best_combo", item.get("score_max_combo", "")),
+                            "score_max": str(item.get("best_score", item.get("score_max", ""))),
+                            "score_min_combo": item.get("worst_combo", item.get("score_min_combo", "")),
+                            "score_min": str(item.get("worst_score", item.get("score_min", ""))),
+                            "score_range": str(score_spread),
+                        }
+                    )
+                    continue
                 rows.append(
                     {
                         "task_id": item.get("task_id", ""),
@@ -274,8 +307,8 @@ def load_task_matrix() -> tuple[list[dict[str, str]], dict[str, str]]:
 def load_figure_json(name: str) -> tuple[dict[str, Any], dict[str, str]]:
     tier, path = first_existing(
         [
-            ("paper_copied", PAPER_FIGURES / name / "data.json"),
-            ("paper_copied", PAPER_DOCS / "assets" / name / "data.json"),
+            ("release_bundle", PAPER_FIGURES / name / "data.json"),
+            ("release_bundle", PAPER_DOCS / "assets" / name / "data.json"),
             ("report_data", REPORT_DATA / "reports" / f"{name}.json"),
         ]
     )
@@ -784,15 +817,17 @@ def main() -> None:
 
     meta = dict(leaderboard.get("meta", {}))
     meta["source"] = "public release leaderboard data"
+    meta["notes"] = [
+        "This public dataset contains aggregate leaderboard metrics only; raw prompts, model responses, artifacts, and private run paths are not included."
+    ]
     meta.pop("summary_source", None)
     meta.update(
         {
             "site_generated_at": datetime.now().isoformat(timespec="seconds"),
             "source_tiers": public_source_tiers({**leaderboard_source, **task_source, **visual_sources}),
             "lookup_policy": [
-                "release_bundle: curated benchmark data bundled for the public leaderboard",
-                "report_data: normalized benchmark analysis tables",
-                "raw_run: original run evidence used only when normalized data is unavailable",
+                "release_bundle: curated static assets bundled for the public leaderboard",
+                "normalized_metrics: prepared aggregate score, cost, and task tables",
             ],
         }
     )
