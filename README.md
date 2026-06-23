@@ -1,123 +1,253 @@
+<div align="center">
+
 # EnterpriseClawBench
 
-EnterpriseClawBench is a benchmark for evaluating coding-agent systems on realistic enterprise workflows. The benchmark focuses on complete agent systems, including both the harness and the model, and covers workspace operation, file understanding, tool use, and artifact delivery.
+**A benchmark for evaluating coding-agent systems on realistic enterprise workflows.**
 
-[Leaderboard](https://frontisai.github.io/EnterpriseClawBench/) · [Overview](#overview) · [Usage](#usage) · [Contact](#contact)
+[![arXiv](https://img.shields.io/badge/arXiv-2606.23654-b31b1b?style=for-the-badge&logo=arxiv&logoColor=ffffff)](https://arxiv.org/abs/2606.23654) &nbsp; [![Hugging Face Paper](https://img.shields.io/badge/HUGGINGFACE%20PAPER-fcd022?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/papers/2606.23654) &nbsp; [![Leaderboard](https://img.shields.io/badge/Leaderboard-steelblue?style=for-the-badge&logo=googlechrome&logoColor=ffffff)](https://frontisai.github.io/EnterpriseClawBench/)
 
-## News
+[📖 Overview](#overview) • [📊 Results](#results) • [🔧 Installation](#installation) • [🚀 Quick Start](#quick-start) • [📚 Documentation](#documentation) • [🎈 Citation](#citation)
 
-- EnterpriseClawBench public leaderboard is online.
-- We release the benchmark construction and evaluation pipeline.
-- We release a sanitized public session example and reference outputs for reproducing the evaluation workflow.
+</div>
 
-## Overview
+## 📖Overview
 
-EnterpriseClawBench evaluates coding agents on tasks that resemble real enterprise work: reading heterogeneous inputs, operating inside a workspace, using tools, and producing usable deliverables such as documents, spreadsheets, web pages, reports, and mixed artifacts.
+EnterpriseClawBench is a benchmark and evaluation protocol for coding-agent systems on realistic enterprise workflows. It focuses on complete agent systems, including both the harness and the model, and evaluates whether agents can operate in workspaces, understand files, use tools, and deliver usable business artifacts.
 
-Unlike model-only evaluations, EnterpriseClawBench reports harness-model systems. This makes it possible to compare not only base model capability, but also how different agent runtimes affect reliability, artifact delivery, cost, and latency.
+Enterprise agents increasingly work inside persistent workspaces: they inspect uploaded files, call tools, create documents, update spreadsheets, generate web pages, and return multimodal deliverables. EnterpriseClawBench is designed for this setting.
 
-The full benchmark is constructed from real enterprise agent sessions through a privacy-preserving pipeline. Since the original sessions contain proprietary information, this repository releases the construction/evaluation protocol, a sanitized public example session, reference outputs, and aggregate leaderboard results.
+The benchmark is built from real enterprise agent sessions through a privacy-preserving construction pipeline. Since the original sessions contain proprietary information, this repository releases:
 
-## Features
+- a sanitized public raw-session example;
+- the benchmark construction pipeline;
+- the local evaluation pipeline;
+- the sandbox run-directory protocol;
+- a small reference run for evaluation smoke tests;
+- aggregate leaderboard data and public visualizations.
 
-- Realistic enterprise workflows involving files, tools, and deliverables.
-- Harness-model evaluation rather than model-only comparison.
-- Support for text, document, spreadsheet, web, image, and mixed artifacts.
-- Leaderboard views for score, cost, runtime, task categories, and artifact types.
-- Privacy-aware construction pipeline from raw sessions to benchmark tasks.
+The full private benchmark data are not released.
 
-## Leaderboard
+## 📊Results
 
-View the public leaderboard:
+### Main Leaderboard
 
-https://frontisai.github.io/EnterpriseClawBench/
+The public leaderboard compares harness-model systems rather than base models alone. Each bar is one agent configuration.
 
-The leaderboard reports performance across agent harnesses, models, task categories, artifact types, cost, and runtime.
+<p align="center">
+  <img src="assets/figures/fig4_leaderboard/figure.png" alt="Main leaderboard by harness-model combination" width="94%">
+</p>
 
-## Data & Privacy
+### Score-Cost Tradeoff
 
-EnterpriseClawBench is built from proprietary enterprise sessions. We do not release private sessions, private prompts, private files, or private full-benchmark artifacts.
+Enterprise agent quality is coupled with cost and runtime. The score-cost plot summarizes the deployment tradeoff across harness-model configurations.
 
-This repository releases:
+<p align="center">
+  <img src="assets/figures/fig9_score_cost/figure.png" alt="Score-cost tradeoff" width="94%">
+</p>
 
-- a sanitized public session example;
-- the construction pipeline;
-- the evaluation pipeline;
-- reference outputs for trying the evaluator;
-- aggregate leaderboard data.
+### Benchmark Construction Pipeline
 
-These materials are intended to reproduce the methodology and verify the scoring workflow without exposing private enterprise content.
+EnterpriseClawBench converts raw session traces into benchmark tasks through filtering, fixture recovery, self-contained rewriting, taxonomy assignment, rule generation, and rubric generation.
 
-## Repository Layout
+<p align="center">
+  <img src="assets/figures/fig2_funnel/figure.png" alt="Benchmark construction funnel" width="76%">
+</p>
 
-The static leaderboard is published from this branch. The reusable pipeline code is maintained in the code release branch of the same repository.
+### Task and Artifact Analysis
 
-```text
-construction/        Benchmark construction pipeline
-sandbox/             Agent sandbox runner interface
-evaluation/          Local rule-based and semantic evaluation pipeline
-raw_session_example/ Sanitized public session example
-example_runs/        Reference outputs for evaluator reproduction
-docs/                Setup, reproduction, and evaluation guides
-```
+<table>
+  <tr>
+    <td width="50%">
+      <img src="assets/figures/fig3_benchmark_statistics/figure.png" alt="Benchmark statistics">
+    </td>
+    <td width="50%">
+      <img src="assets/figures/fig6_artifact_type_heatmap/figure.png" alt="Artifact type heatmap">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="assets/figures/fig5_role_class_heatmap/figure.png" alt="Role class heatmap">
+    </td>
+    <td width="50%">
+      <img src="assets/figures/fig7_dimension_profile_heatmap/figure.png" alt="Dimension profile heatmap">
+    </td>
+  </tr>
+</table>
 
-## Usage
+<details>
+<summary>More figures</summary>
 
-### Install
+### Pipeline Overview
+
+<p align="center">
+  <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="94%">
+</p>
+
+### Skill Transfer
+
+<p align="center">
+  <img src="assets/figures/fig8_skill_transfer_heatmap/figure.png" alt="Skill transfer heatmap" width="78%">
+</p>
+
+### Judge Ablation
+
+<p align="center">
+  <img src="assets/figures/fig10_judge_ablation_heatmaps/figure.png" alt="Judge ablation heatmaps" width="78%">
+</p>
+
+</details>
+
+## 🔧Installation
+
+Install the public modules once from the cloned repository root:
 
 ```bash
 git clone https://github.com/FrontisAI/EnterpriseClawBench
 cd EnterpriseClawBench
 python -m venv .venv
 source .venv/bin/activate
-pip install -e construction
-pip install -e evaluation
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -e './[render]'
+python -m playwright install chromium
 ```
 
-### Construct Benchmark Tasks from the Public Session
+## 🚀Quick Start
+
+Verify the construction package:
 
 ```bash
-python -m enterprise_clawbench_construction.cli list-stages
-python -m enterprise_clawbench_construction.cli run \
-  --config construction/configs/public_session_full.yaml
+enterprise-clawbench-construction list-stages
+python -m unittest discover \
+  -s construction/tests \
+  -t construction \
+  -v
 ```
 
-### Evaluate Reference Outputs
+Run an offline construction smoke test against the bundled public raw session:
 
 ```bash
-python -m enterprise_clawbench_evaluation.cli run --help
+cd construction
+enterprise-clawbench-construction run \
+  --config configs/smoke_raw_examples.yaml \
+  --force \
+  --to-stage 04_mechanical_join
 ```
 
-### Sandbox Execution
-
-The sandbox module documents the runtime interface used in our experiments. It may require service access that is not available to all external users. Users can still run the construction pipeline and evaluate the provided reference outputs.
-
-## Local Leaderboard Preview
-
-Open `index.html` directly in a browser, or serve this branch locally:
+Run the full construction pipeline from the bundled public raw session. LLM-backed stages require an OpenAI-compatible API key:
 
 ```bash
-python3 -m http.server 8000
+cd construction
+export DMX_API_KEY='...'
+enterprise-clawbench-construction run \
+  --config configs/public_session_full.yaml \
+  --force
 ```
 
-Then open:
+Without `--force`, construction resumes automatically from the first incomplete stage.
+
+### Agent Run Protocol
+
+After construction, each row in `eval_tasks.from_task_pack.jsonl` is a task to run with an agent. Users may use any sandbox, agent harness, or manual script. The evaluation module only requires one directory per task:
 
 ```text
-http://localhost:8000
+evaluation_runs/<run_name>/<task_id>/
+  task.json          # recommended copy of the task row
+  prompt.txt         # prompt actually sent to the agent
+  response.txt       # final natural-language response
+  artifacts/         # files generated by the agent
+  result.json        # optional status/time/model metadata
+  token_usage.json   # optional usage metadata
+  history.jsonl      # optional audit trace
 ```
 
-## Validate
+The prompt to send is normally `agent_prompt` from the task row. If the task has fixtures, upload or mount them for the agent and record the actual file paths in `prompt.txt` or `task.json`.
 
-Run the static-site tests before publishing:
+The optional `sandbox/` package can produce this layout in environments with access to the required sandbox SDK/service:
 
 ```bash
-python3 -m unittest discover -s tests -v
+enterprise-clawbench-sandbox run \
+  --tasks construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
+  --agent deepagents \
+  --model claude-sonnet-4-6 \
+  --workers 4
 ```
 
-## Contact
+External users can bypass `sandbox/` and produce the run directory with their own agent runtime.
+
+### Evaluation Quickstart
+
+The repository includes one sanitized reference run:
+
+```text
+example_runs/public_session_deepagents_sonnet/
+```
+
+Judge an agent run:
+
+```bash
+cd evaluation
+enterprise-clawbench-eval judge-run \
+  --tasks ../construction_runs/public_session_full_000000000000000000/15_export/eval_tasks.from_task_pack.jsonl \
+  --run-dir ../example_runs/public_session_deepagents_sonnet \
+  --out-dir ../outputs/example_public_session_judge \
+  --base-url https://your-openai-compatible-endpoint/v1 \
+  --text-judge-model claude-sonnet-4-6 \
+  --visual-judge-model claude-sonnet-4-6
+```
+
+Without `--force`, `judge-run` skips cases that already have `enterprise_clawbench_judge_result.json` in the sandbox run directory. Add `--force` to recompute judge results.
+
+## 📦Repository Contents
+
+```text
+construction/            Benchmark construction package
+sandbox/                 Agent sandbox execution package
+evaluation/              Artifact and rubric evaluation package
+docs/                    Setup, protocol, and reproduction notes
+raw_session_example/     Sanitized public raw-session snapshot
+example_runs/            Sanitized reference agent-run result
+assets/figures/          Public figure assets
+```
+
+Generated outputs are intentionally ignored:
+
+```text
+construction_runs/
+evaluation_runs/
+outputs/
+```
+
+## 📚Documentation
+
+| Document | Contents |
+|---|---|
+| [`docs/evaluation_protocol.md`](docs/evaluation_protocol.md) | Expected run layout and judge routing behavior. |
+| [`docs/environment_setup.md`](docs/environment_setup.md) | Python, Playwright, system-tool, API-key, and optional sandbox-SDK setup. |
+| [`docs/release_reproduction_guide.md`](docs/release_reproduction_guide.md) | End-to-end release workflow. |
+
+## 🎈Citation
+
+If you use EnterpriseClawBench in your research, please cite our work:
+
+```bibtex
+@misc{enterpriseclawbench2026,
+  title         = {EnterpriseClawBench: Benchmarking Agents from Real Workplace Sessions},
+  author        = {Jincheng Zhong and Weizhi Wang and Che Jiang and Kai Tian and Zhenzhao Yuan and Junlin Yang and Dianqiao Lei and Kaiyan Zhang},
+  year          = {2026},
+  eprint        = {2606.23654},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2606.23654}
+}
+```
+
+## 📝Notes
+
+- Secrets are never stored in configs. Provide judge/construction keys through environment variables.
+- The public repository tracks only one sanitized raw-session example: `raw_session_example/000000000000000000`.
+- The construction pipeline is self-contained and does not import from the private research workspace.
+- The sandbox package is a thin local wrapper around the installed `sandbox_sdk`; generated run evidence stays under ignored `evaluation_runs/`.
+
+## 📬Contact
 
 Please open a GitHub issue for questions or feedback.
-
-## License
-
-License information will be provided with the full code release.
