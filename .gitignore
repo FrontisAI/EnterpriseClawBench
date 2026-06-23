@@ -15,6 +15,7 @@ venv/
 env/
 *.key
 *.pem
+.agents/
 
 # Generated construction/evaluation outputs
 construction_runs/

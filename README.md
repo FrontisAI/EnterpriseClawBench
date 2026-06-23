@@ -1,26 +1,18 @@
+<div align="center">
+
 # EnterpriseClawBench
 
+**A benchmark for evaluating coding-agent systems on realistic enterprise workflows.**
+
+[![arXiv](https://img.shields.io/badge/arXiv-2606.23654-b31b1b?style=for-the-badge&logo=arxiv&logoColor=ffffff)](https://arxiv.org/abs/2606.23654) &nbsp; [![Hugging Face Paper](https://img.shields.io/badge/HUGGINGFACE%20PAPER-fcd022?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/papers/2606.23654) &nbsp; [![Leaderboard](https://img.shields.io/badge/Leaderboard-steelblue?style=for-the-badge&logo=googlechrome&logoColor=ffffff)](https://frontisai.github.io/EnterpriseClawBench/)
+
+[📖 Overview](#overview) • [📊 Results](#results) • [🔧 Installation](#installation) • [🚀 Quick Start](#quick-start) • [📚 Documentation](#documentation) • [🎈 Citation](#citation)
+
+</div>
+
+## 📖Overview
+
 EnterpriseClawBench is a benchmark and evaluation protocol for coding-agent systems on realistic enterprise workflows. It focuses on complete agent systems, including both the harness and the model, and evaluates whether agents can operate in workspaces, understand files, use tools, and deliver usable business artifacts.
-
-[Leaderboard](https://frontisai.github.io/EnterpriseClawBench/) · [Quickstart](#quickstart) · [Repository Layout](#repository-layout) · [Evaluation Protocol](docs/evaluation_protocol.md)
-
-<p align="center">
-  <img src="assets/figures/fig4_leaderboard/figure.png" alt="EnterpriseClawBench leaderboard" width="94%">
-</p>
-
-<p align="center">
-  <a href="assets/figures/fig4_leaderboard/figure.pdf">Leaderboard PDF</a>
-  ·
-  <a href="https://frontisai.github.io/EnterpriseClawBench/">Interactive leaderboard</a>
-</p>
-
-## News
-
-- EnterpriseClawBench public leaderboard is online.
-- We release the benchmark construction and evaluation pipeline.
-- We release a sanitized public session example and reference outputs for reproducing the evaluation workflow.
-
-## Overview
 
 Enterprise agents increasingly work inside persistent workspaces: they inspect uploaded files, call tools, create documents, update spreadsheets, generate web pages, and return multimodal deliverables. EnterpriseClawBench is designed for this setting.
 
@@ -35,7 +27,7 @@ The benchmark is built from real enterprise agent sessions through a privacy-pre
 
 The full private benchmark data are not released.
 
-## Key Results
+## 📊Results
 
 ### Main Leaderboard
 
@@ -45,8 +37,6 @@ The public leaderboard compares harness-model systems rather than base models al
   <img src="assets/figures/fig4_leaderboard/figure.png" alt="Main leaderboard by harness-model combination" width="94%">
 </p>
 
-PDF: [assets/figures/fig4_leaderboard/figure.pdf](assets/figures/fig4_leaderboard/figure.pdf)
-
 ### Score-Cost Tradeoff
 
 Enterprise agent quality is coupled with cost and runtime. The score-cost plot summarizes the deployment tradeoff across harness-model configurations.
@@ -54,8 +44,6 @@ Enterprise agent quality is coupled with cost and runtime. The score-cost plot s
 <p align="center">
   <img src="assets/figures/fig9_score_cost/figure.png" alt="Score-cost tradeoff" width="94%">
 </p>
-
-PDF: [assets/figures/fig9_score_cost/figure.pdf](assets/figures/fig9_score_cost/figure.pdf)
 
 ### Benchmark Construction Pipeline
 
@@ -65,33 +53,23 @@ EnterpriseClawBench converts raw session traces into benchmark tasks through fil
   <img src="assets/figures/fig2_funnel/figure.png" alt="Benchmark construction funnel" width="76%">
 </p>
 
-PDF: [assets/figures/fig2_funnel/figure.pdf](assets/figures/fig2_funnel/figure.pdf)
-
 ### Task and Artifact Analysis
 
 <table>
   <tr>
     <td width="50%">
       <img src="assets/figures/fig3_benchmark_statistics/figure.png" alt="Benchmark statistics">
-      <br>
-      <a href="assets/figures/fig3_benchmark_statistics/figure.pdf">Benchmark statistics PDF</a>
     </td>
     <td width="50%">
       <img src="assets/figures/fig6_artifact_type_heatmap/figure.png" alt="Artifact type heatmap">
-      <br>
-      <a href="assets/figures/fig6_artifact_type_heatmap/figure.pdf">Artifact heatmap PDF</a>
     </td>
   </tr>
   <tr>
     <td width="50%">
       <img src="assets/figures/fig5_role_class_heatmap/figure.png" alt="Role class heatmap">
-      <br>
-      <a href="assets/figures/fig5_role_class_heatmap/figure.pdf">Task class heatmap PDF</a>
     </td>
     <td width="50%">
       <img src="assets/figures/fig7_dimension_profile_heatmap/figure.png" alt="Dimension profile heatmap">
-      <br>
-      <a href="assets/figures/fig7_dimension_profile_heatmap/figure.pdf">Dimension profile PDF</a>
     </td>
   </tr>
 </table>
@@ -105,15 +83,11 @@ PDF: [assets/figures/fig2_funnel/figure.pdf](assets/figures/fig2_funnel/figure.p
   <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="94%">
 </p>
 
-PDF: [assets/figures/fig1_pipeline/figure.pdf](assets/figures/fig1_pipeline/figure.pdf)
-
 ### Skill Transfer
 
 <p align="center">
   <img src="assets/figures/fig8_skill_transfer_heatmap/figure.png" alt="Skill transfer heatmap" width="78%">
 </p>
-
-PDF: [assets/figures/fig8_skill_transfer_heatmap/figure.pdf](assets/figures/fig8_skill_transfer_heatmap/figure.pdf)
 
 ### Judge Ablation
 
@@ -121,31 +95,9 @@ PDF: [assets/figures/fig8_skill_transfer_heatmap/figure.pdf](assets/figures/fig8
   <img src="assets/figures/fig10_judge_ablation_heatmaps/figure.png" alt="Judge ablation heatmaps" width="78%">
 </p>
 
-PDF: [assets/figures/fig10_judge_ablation_heatmaps/figure.pdf](assets/figures/fig10_judge_ablation_heatmaps/figure.pdf)
-
 </details>
 
-## Repository Layout
-
-```text
-construction/            Benchmark construction package
-sandbox/                 Agent sandbox execution package
-evaluation/              Artifact and rubric evaluation package
-docs/                    Setup, protocol, and reproduction notes
-raw_session_example/     Sanitized public raw-session snapshot
-example_runs/            Sanitized reference agent-run result
-assets/figures/          Public figure PNG/PDF assets
-```
-
-Generated outputs are intentionally ignored:
-
-```text
-construction_runs/
-evaluation_runs/
-outputs/
-```
-
-## Quickstart
+## 🔧Installation
 
 Install the public modules once from the cloned repository root:
 
@@ -158,6 +110,8 @@ python -m pip install --upgrade pip setuptools wheel
 python -m pip install -e './[render]'
 python -m playwright install chromium
 ```
+
+## 🚀Quick Start
 
 Verify the construction package:
 
@@ -191,7 +145,7 @@ enterprise-clawbench-construction run \
 
 Without `--force`, construction resumes automatically from the first incomplete stage.
 
-## Agent Run Protocol
+### Agent Run Protocol
 
 After construction, each row in `eval_tasks.from_task_pack.jsonl` is a task to run with an agent. Users may use any sandbox, agent harness, or manual script. The evaluation module only requires one directory per task:
 
@@ -220,7 +174,7 @@ enterprise-clawbench-sandbox run \
 
 External users can bypass `sandbox/` and produce the run directory with their own agent runtime.
 
-## Evaluation Quickstart
+### Evaluation Quickstart
 
 The repository includes one sanitized reference run:
 
@@ -243,15 +197,57 @@ enterprise-clawbench-eval judge-run \
 
 Without `--force`, `judge-run` skips cases that already have `enterprise_clawbench_judge_result.json` in the sandbox run directory. Add `--force` to recompute judge results.
 
-See [docs/evaluation_protocol.md](docs/evaluation_protocol.md) for expected run layout and judge routing behavior. See [docs/environment_setup.md](docs/environment_setup.md) for Python, Playwright, system-tool, API-key, and optional sandbox-SDK setup. See [docs/release_reproduction_guide.md](docs/release_reproduction_guide.md) for the end-to-end release workflow.
+## 📦Repository Contents
 
-## Notes
+```text
+construction/            Benchmark construction package
+sandbox/                 Agent sandbox execution package
+evaluation/              Artifact and rubric evaluation package
+docs/                    Setup, protocol, and reproduction notes
+raw_session_example/     Sanitized public raw-session snapshot
+example_runs/            Sanitized reference agent-run result
+assets/figures/          Public figure assets
+```
+
+Generated outputs are intentionally ignored:
+
+```text
+construction_runs/
+evaluation_runs/
+outputs/
+```
+
+## 📚Documentation
+
+| Document | Contents |
+|---|---|
+| [`docs/evaluation_protocol.md`](docs/evaluation_protocol.md) | Expected run layout and judge routing behavior. |
+| [`docs/environment_setup.md`](docs/environment_setup.md) | Python, Playwright, system-tool, API-key, and optional sandbox-SDK setup. |
+| [`docs/release_reproduction_guide.md`](docs/release_reproduction_guide.md) | End-to-end release workflow. |
+
+## 🎈Citation
+
+If you use EnterpriseClawBench in your research, please cite our work:
+
+```bibtex
+@misc{enterpriseclawbench2026,
+  title         = {EnterpriseClawBench: Benchmarking Agents from Real Workplace Sessions},
+  author        = {Jincheng Zhong and Weizhi Wang and Che Jiang and Kai Tian and Zhenzhao Yuan and Junlin Yang and Dianqiao Lei and Kaiyan Zhang},
+  year          = {2026},
+  eprint        = {2606.23654},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2606.23654}
+}
+```
+
+## 📝Notes
 
 - Secrets are never stored in configs. Provide judge/construction keys through environment variables.
 - The public repository tracks only one sanitized raw-session example: `raw_session_example/000000000000000000`.
 - The construction pipeline is self-contained and does not import from the private research workspace.
 - The sandbox package is a thin local wrapper around the installed `sandbox_sdk`; generated run evidence stays under ignored `evaluation_runs/`.
 
-## Contact
+## 📬Contact
 
 Please open a GitHub issue for questions or feedback.
