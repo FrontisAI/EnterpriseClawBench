@@ -80,7 +80,7 @@ EnterpriseClawBench converts raw session traces into benchmark tasks through fil
 ### Pipeline Overview
 
 <p align="center">
-  <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="94%">
+  <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="70%">
 </p>
 
 ### Skill Transfer
