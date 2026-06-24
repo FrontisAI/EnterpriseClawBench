@@ -652,8 +652,25 @@ th:nth-child(3) {
   clip-path: polygon(18% 0, 50% 32%, 82% 0, 100% 18%, 68% 50%, 100% 82%, 82% 100%, 50% 68%, 18% 100%, 0 82%, 32% 50%, 0 18%);
 }
 
-.shape-pentagon {
-  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+.scatter-point.shape-pentagon {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.marker-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.22));
+  overflow: visible;
+}
+
+.marker-svg polygon {
+  fill: var(--marker-color);
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-linejoin: round;
 }
 
 .sr-only {
@@ -737,6 +754,10 @@ th:nth-child(3) {
   height: 12px;
   border: 1px solid rgba(27, 35, 55, .18);
   flex: 0 0 auto;
+}
+
+.legend-shape.shape-pentagon {
+  border: 0;
 }
 
 .heatmap {

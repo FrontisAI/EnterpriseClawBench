@@ -117,6 +117,15 @@
       .toUpperCase();
   }
 
+  function markerSvg(shape) {
+    if (shape !== "pentagon") return "";
+    return `
+      <svg class="marker-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <polygon points="50,4 96,38 78,96 22,96 4,38"></polygon>
+      </svg>
+    `;
+  }
+
   function rowsForState() {
     const rows = data.combos.filter((row) => state.harness === "all" || row.harness === state.harness);
     const config = metricConfig[state.metric];
@@ -259,12 +268,16 @@
       .sort((a, b) => String(a.model).localeCompare(String(b.model)));
     $("model-shape-legend").innerHTML = [
       `<span class="legend-label">Shape = model</span>`,
-      ...models.map((row) => `
+      ...models.map((row) => {
+        const shape = modelShape(row.model);
+        const color = modelColor(row.model);
+        return `
         <span class="legend-item">
-          <span class="legend-shape shape-${modelShape(row.model)}" style="background:${modelColor(row.model)}"></span>
+          <span class="legend-shape shape-${shape}" style="--marker-color:${color};background:${shape === "pentagon" ? "transparent" : color}">${markerSvg(shape)}</span>
           ${escapeHtml(row.model)}
         </span>
-      `),
+      `;
+      }),
     ].join("");
   }
 
@@ -282,6 +295,7 @@
         const x = ((Number(row[xKey]) - minX) / Math.max(maxX - minX, 0.001)) * 86 + 7;
         const y = ((Number(row[yKey]) - minY) / Math.max(maxY - minY, 0.001)) * 78 + 10;
         const color = harnessColors[row.harness] || "#51657D";
+        const shape = modelShape(row.model);
         const tooltip = [
           row.combo,
           `Model: ${row.model}`,
@@ -291,12 +305,13 @@
         ].join(" | ");
         return `
           <span
-            class="scatter-point shape-${modelShape(row.model)}"
+            class="scatter-point shape-${shape}"
             tabindex="0"
             aria-label="${escapeHtml(tooltip)}"
             data-tooltip="${escapeHtml(tooltip)}"
-            style="left:${x}%;bottom:${y}%;background:${color}"
+            style="left:${x}%;bottom:${y}%;--marker-color:${color};background:${shape === "pentagon" ? "transparent" : color}"
           >
+            ${markerSvg(shape)}
             <span class="sr-only">${escapeHtml(tooltip)}</span>
           </span>
         `;
