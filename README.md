@@ -50,7 +50,7 @@ Enterprise agent quality is coupled with cost and runtime. The score-cost plot s
 EnterpriseClawBench converts raw session traces into benchmark tasks through filtering, fixture recovery, self-contained rewriting, taxonomy assignment, rule generation, and rubric generation.
 
 <p align="center">
-  <img src="assets/figures/fig2_funnel/figure.png" alt="Benchmark construction funnel" width="76%">
+  <img src="assets/figures/fig2_funnel/figure.png" alt="Benchmark construction funnel" width="50%">
 </p>
 
 ### Task and Artifact Analysis
@@ -80,7 +80,7 @@ EnterpriseClawBench converts raw session traces into benchmark tasks through fil
 ### Pipeline Overview
 
 <p align="center">
-  <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="70%">
+  <img src="assets/figures/fig1_pipeline/figure.png" alt="EnterpriseClawBench pipeline" width="94%">
 </p>
 
 ### Skill Transfer
