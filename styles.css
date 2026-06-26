@@ -606,9 +606,9 @@ th:nth-child(3) {
   width: 14px;
   height: 14px;
   transform: translate(-50%, 50%);
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
   cursor: pointer;
 }
 
@@ -669,12 +669,15 @@ th:nth-child(3) {
   display: block;
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.22));
   overflow: visible;
 }
 
 .marker-svg polygon {
   fill: var(--marker-color);
-  stroke: none;
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-linejoin: round;
 }
 
 .sr-only {
@@ -759,16 +762,19 @@ th:nth-child(3) {
   width: 12px;
   height: 12px;
   border: 1px solid rgba(27, 35, 55, .18);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
   flex: 0 0 auto;
 }
 
 .legend-shape.shape-diamond,
 .legend-shape.shape-hex {
   border: 0;
+  box-shadow: none;
 }
 
 .legend-shape.shape-pentagon {
   border: 0;
+  box-shadow: none;
 }
 
 .heatmap {
