@@ -606,9 +606,9 @@ th:nth-child(3) {
   width: 14px;
   height: 14px;
   transform: translate(-50%, 50%);
-  border: 2px solid #fff;
-  border-radius: 3px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -625,7 +625,7 @@ th:nth-child(3) {
 }
 
 .scatter-point.shape-diamond {
-  transform: translate(-50%, 50%) rotate(45deg);
+  transform: translate(-50%, 50%);
 }
 
 .shape-square {
@@ -658,19 +658,23 @@ th:nth-child(3) {
   box-shadow: none;
 }
 
+.scatter-point.shape-diamond,
+.scatter-point.shape-hex {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .marker-svg {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.22));
   overflow: visible;
 }
 
 .marker-svg polygon {
   fill: var(--marker-color);
-  stroke: #fff;
-  stroke-width: 12;
-  stroke-linejoin: round;
+  stroke: none;
 }
 
 .sr-only {
@@ -749,11 +753,18 @@ th:nth-child(3) {
 }
 
 .legend-shape {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 12px;
   height: 12px;
   border: 1px solid rgba(27, 35, 55, .18);
   flex: 0 0 auto;
+}
+
+.legend-shape.shape-diamond,
+.legend-shape.shape-hex {
+  border: 0;
 }
 
 .legend-shape.shape-pentagon {

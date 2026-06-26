@@ -118,12 +118,21 @@
   }
 
   function markerSvg(shape) {
-    if (shape !== "pentagon") return "";
+    if (shape !== "pentagon" && shape !== "diamond" && shape !== "hex") return "";
+    const polygonPoints = {
+      diamond: "50,4 96,50 50,96 4,50",
+      hex: "25,4 75,4 96,50 75,96 25,96 4,50",
+      pentagon: "50,4 96,38 78,96 22,96 4,38",
+    };
     return `
       <svg class="marker-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-        <polygon points="50,4 96,38 78,96 22,96 4,38"></polygon>
+        <polygon points="${polygonPoints[shape]}"></polygon>
       </svg>
     `;
+  }
+
+  function svgMarkerShapes() {
+    return new Set(["diamond", "hex", "pentagon"]);
   }
 
   function rowsForState() {
@@ -271,9 +280,10 @@
       ...models.map((row) => {
         const shape = modelShape(row.model);
         const color = modelColor(row.model);
+        const svgShapes = svgMarkerShapes();
         return `
         <span class="legend-item">
-          <span class="legend-shape shape-${shape}" style="--marker-color:${color};background:${shape === "pentagon" ? "transparent" : color}">${markerSvg(shape)}</span>
+          <span class="legend-shape shape-${shape}" style="--marker-color:${color};background:${svgShapes.has(shape) ? "transparent" : color}">${markerSvg(shape)}</span>
           ${escapeHtml(row.model)}
         </span>
       `;
@@ -296,6 +306,7 @@
         const y = ((Number(row[yKey]) - minY) / Math.max(maxY - minY, 0.001)) * 78 + 10;
         const color = harnessColors[row.harness] || "#51657D";
         const shape = modelShape(row.model);
+        const svgShapes = svgMarkerShapes();
         const tooltip = [
           row.combo,
           `Model: ${row.model}`,
@@ -309,7 +320,7 @@
             tabindex="0"
             aria-label="${escapeHtml(tooltip)}"
             data-tooltip="${escapeHtml(tooltip)}"
-            style="left:${x}%;bottom:${y}%;--marker-color:${color};background:${shape === "pentagon" ? "transparent" : color}"
+            style="left:${x}%;bottom:${y}%;--marker-color:${color};background:${svgShapes.has(shape) ? "transparent" : color}"
           >
             ${markerSvg(shape)}
             <span class="sr-only">${escapeHtml(tooltip)}</span>
